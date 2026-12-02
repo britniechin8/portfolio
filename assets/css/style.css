@@ -8,31 +8,31 @@
 @font-face { font-family: "Gelasio"; src: url("../fonts/Gelasio-Italic.ttf") format("truetype"); font-weight: 400 700; font-style: italic; font-display: swap; }
 
 :root {
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --soft: #f3f0ea;
-  --ink: #16130f;
-  --ink-2: #4a443d;
-  --ink-3: #857c72;
-  --line: #e7e2d9;
+  --bg: #f5f0e7;
+  --surface: #fffcf6;
+  --soft: #ece5d7;
+  --ink: #24251d;
+  --ink-2: #4f4c40;
+  --ink-3: #888370;
+  --line: #e2d9c9;
 
-  --accent: #2f5d4e;      /* forest */
-  --accent-2: #c4532d;    /* rust */
-  --forest-deep: #22423a;
-  --rust: #c4532d;
-  --pink: #e9b7ae;
-  --mustard: #e2b34a;
-  --lake: #5d8fa8;
-  --earth: #7a5436;
+  --accent: #5c6b3a;      /* olive */
+  --accent-2: #7a2433;    /* burgundy */
+  --forest-deep: #3c4727;
+  --rust: #7a2433;
+  --pink: #e7b8b0;
+  --mustard: #e7b8b0;
+  --lake: #5c6b3a;
+  --earth: #5a3b2e;
   --tint-amazon: #f1ece2;
   --tint-compassion: #f1ece2;
   --tint-google: #f1ece2;
   --tint-sage: #f1ece2;
-  --d-forest: #2f4f45;
-  --d-rust: #a24a2b;
-  --d-ochre: #b98a2c;
-  --d-lake: #3c6a80;
-  --d-earth: #6b4a32;
+  --d-forest: #3c4727;
+  --d-rust: #7a2433;
+  --d-ochre: #e3b2a9;
+  --d-lake: #5c6b3a;
+  --d-earth: #4a3328;
 
   --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Gelasio", Georgia, serif;
@@ -52,7 +52,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--s
 img { max-width: 100%; height: auto; display: block; }
 figure { margin: 0; }
 a { color: inherit; }
-::selection { background: var(--tint-sage); }
+::selection { background: var(--pink); }
 :focus-visible { outline: 2.5px solid var(--accent-2); outline-offset: 3px; border-radius: 8px; }
 
 .wrap { width: min(var(--max), 100% - 48px); margin-inline: auto; }
@@ -72,7 +72,7 @@ p { margin: 0 0 1em; }
 .serif { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -.01em; }
 .eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 14px; }
 .muted { color: var(--ink-2); }
-.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4f9a6a; box-shadow: 0 0 0 4px rgba(79, 154, 106, .2); margin-right: 10px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #5c6b3a; box-shadow: 0 0 0 4px rgba(92, 107, 58, .2); margin-right: 10px; }
 
 /* ---------- Nav ---------- */
 .nav { position: sticky; top: 0; z-index: 50; background: rgba(251, 250, 247, .82); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
@@ -179,7 +179,7 @@ p { margin: 0 0 1em; }
 @media (max-width: 900px) { .portrait .s1 { right: -14px; } .portrait .s2 { left: -14px; } .portrait .loop { right: -10px; } }
 
 /* Oversized editorial word */
-.bigword { position: absolute; right: -10px; top: -70px; font-family: var(--serif); font-style: italic; font-size: clamp(6rem, 16vw, 13rem); line-height: 1; color: #ece5d8; z-index: -1; pointer-events: none; user-select: none; letter-spacing: -.03em; }
+.bigword { position: absolute; right: -10px; top: -70px; font-family: var(--serif); font-style: italic; font-size: clamp(6rem, 16vw, 13rem); line-height: 1; color: #efdcd5; z-index: -1; pointer-events: none; user-select: none; letter-spacing: -.03em; }
 #work .wrap { position: relative; z-index: 0; }
 
 /* Mountain line art */
@@ -188,7 +188,7 @@ p { margin: 0 0 1em; }
 .contact .panel.panel { padding-bottom: 140px; }
 .contact .panel .peaks { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 120px; z-index: 0; opacity: .55; }
 .contact .panel .peaks path { fill: none; stroke: var(--mustard); stroke-width: 2; }
-.contact .panel .peaks .sun { fill: var(--rust); stroke: none; opacity: .8; }
+.contact .panel .peaks .sun { fill: var(--pink); stroke: none; opacity: .85; }
 
 /* ---------- Sections ---------- */
 section { padding: 96px 0; }
@@ -215,6 +215,9 @@ a.card:hover, a.card:focus-visible { transform: translateY(-6px); box-shadow: va
 .cover-line { position: absolute; right: 22px; top: 22px; width: 42%; height: auto; opacity: .35; transition: transform .6s var(--ease), opacity .4s; }
 .cover-line path { fill: none; stroke: #f6f1e7; stroke-width: 1.5; }
 a.card:hover .cover-word { transform: translateX(6px); }
+.light .cover-word { color: #5a1a26; }
+.light .cover-n { color: rgba(90, 26, 38, .65); }
+.light .cover-line path { stroke: #5a1a26; }
 a.card:hover .cover-line { transform: translateX(-6px); opacity: .55; }
 .card .body { padding: 18px 12px 10px; display: flex; flex-direction: column; flex: 1; }
 .card .meta { display: flex; gap: 10px; font-size: .82rem; color: var(--ink-3); font-weight: 500; margin-bottom: 8px; }

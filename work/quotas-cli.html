@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quotas CLI usability · Britnie Chin</title>
+  <meta name="description" content="Google Cloud was preparing a new command-line tool for managing quotas. Before it launched, I tested whether developers could actually use it, and where the commands and wording got in their way.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="cs">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="mark">bc</span><span class="name">Britnie Chin</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a class="link" href="../#work" aria-current="page">Work</a></li>
+        <li><a class="link" href="../about.html">About</a></li>
+        <li><a class="link cta" href="../assets/Britnie_Chin_UX_Researcher_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="cs-hero">
+    <div class="wrap">
+      <a class="back" href="../#work">← All work</a>
+      <div class="tags"><span class="chip">Usability</span><span class="chip">Developer tools</span><span class="chip">Think-aloud</span></div>
+      <h1>Making a command line make sense on the first try</h1>
+      <p class="summary">Google Cloud was preparing a new command-line tool for managing quotas. Before it launched, I tested whether developers could actually use it, and where the commands and wording got in their way.</p>
+      <figure class="cs-cover-frame"><div class="cs-cover term-art" style="--tint: #2a2b22" aria-hidden="true"><span class="cover-n">07</span><div class="term"><div class="term-bar"><i></i><i></i><i></i><span>terminal</span></div><pre><span class="tp">$</span> gcloud alpha quotas quota-preferences create \
+    --service=example.googleapis.com \
+    --project=12321 \
+    --quota-id=default_limit \
+    --preferred-value=100 \
+    --dimensions=regions=us-central1<span class="cur"></span></pre></div></div><figcaption class="cap">No. 07 — <i>Google Cloud, 2023</i></figcaption></figure>
+      <dl class="facts"><div><dt>Company</dt><dd>Google Cloud</dd></div><div><dt>My role</dt><dd>UX Researcher</dd></div><div><dt>Timeline</dt><dd>Nov 2023</dd></div><div><dt>Method</dt><dd>90-minute moderated usability sessions (n = 5) on an alpha build</dd></div></dl>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap two reveal-up">
+      <h2>The question</h2>
+      <p class="question">Can developers find the right command, read their quota, request an increase, and recover from an error without getting stuck?</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap two reveal-up">
+      <h2>What I did</h2>
+      <div class="body"><p>Five developers used the <strong>alpha build</strong> of the CLI to complete three common tasks while thinking aloud:</p><ul><li><strong>Triage a quota:</strong> find the limit and request an increase.</li><li><strong>Manage a quota:</strong> check on the status of that request.</li><li><strong>Handle an error:</strong> read an error message and fix the problem.</li></ul></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap reveal-up">
+      <div class="section-head">
+        <div><p class="eyebrow">What I found</p><h2>Four things that got in the way</h2></div>
+        <p class="muted">Tap a card to flip it.</p>
+      </div>
+      <div class="flips four">
+        <button class="flip" aria-pressed="false">
+          <span class="inner">
+            <span class="face front"><span class="k">Learning curve</span><span class="stat">Trial and error</span><span class="h">People guessed commands from word associations, and the names didn't match their mental model</span><span class="turn">Tap to flip ↻</span></span>
+            <span class="face back-face"><span class="k">Recommendation</span><span class="p">Name command groups so the right one is obvious from the words alone.</span></span>
+          </span>
+        </button>
+        <button class="flip" aria-pressed="false">
+          <span class="inner">
+            <span class="face front"><span class="k">Words and meanings</span><span class="stat">“Preferred?”</span><span class="h">Terms like value, preferred, and granted confused people and sent them down the wrong path</span><span class="turn">Tap to flip ↻</span></span>
+            <span class="face back-face"><span class="k">Recommendation</span><span class="p">Use plain definitions, avoid confusing terms, and explain how quotas and preferences relate.</span></span>
+          </span>
+        </button>
+        <button class="flip" aria-pressed="false">
+          <span class="inner">
+            <span class="face front"><span class="k">Quick workflow</span><span class="stat">Skim, try, move on</span><span class="h">Developers skim help and error messages to find the fix fast</span><span class="turn">Tap to flip ↻</span></span>
+            <span class="face back-face"><span class="k">Recommendation</span><span class="p">Keep help content short and scannable, and make every error message actionable.</span></span>
+          </span>
+        </button>
+        <button class="flip" aria-pressed="false">
+          <span class="inner">
+            <span class="face front"><span class="k">Help is crucial</span><span class="stat">--help</span><span class="h">Everyone leaned on --help for every task, and wished it stayed visible</span><span class="turn">Tap to flip ↻</span></span>
+            <span class="face back-face"><span class="k">Recommendation</span><span class="p">Add copy-and-paste examples for each command group so people can act right away.</span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap reveal-up">
+      <div class="section-head"><div><p class="eyebrow">Impact</p><h2>What changed</h2></div></div>
+      <div class="impact"><div><h3>Changes before launch</h3><p>Recommendations for command naming, terminology, help content, and error messages, ahead of general availability.</p></div><div><h3>A lively readout</h3><p>The share-out sparked a lot of discussion, and one teammate's reaction was: “Wow, wish we learned this sooner.”</p></div><div><h3>A first study at Google</h3><p>My first UX research study at Google, and it set up the CLI and terminology work that followed.</p></div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap two reveal-up">
+      <h2>Looking back</h2>
+      <div class="body"><p class="note">Five sessions is a small sample, but for a command-line tool even one wrong command name stops people cold. Testing the alpha build meant the team could fix the words before they were locked in.</p></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap next-cs">
+      <a class="btn ghost" href="../#work">← All work</a>
+      <a class="btn" href="p2p-fundraising.html">Next: P2P fundraising <span class="arr">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Britnie Chin</span>
+    <span><a href="mailto:britniechin@gmail.com">britniechin@gmail.com</a></span>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

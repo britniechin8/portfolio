@@ -119,10 +119,15 @@
         <div class="company-head" style="--c: var(--lake)"><h3>Google Cloud</h3><span>Developer tools · 2023–2024</span></div>
         <div class="projects">
 
-          <div class="card row is-soon">
-            <div class="media"><div class="art" style="--tint: var(--d-forest)" aria-hidden="true"><span class="cover-n">07</span><svg class="cover-line" viewBox="0 0 200 80" aria-hidden="true"><path d="M20 40 m-16 0 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 M70 40 h120 M70 26 h90 M70 54 h60"/></svg><span class="cover-word">Command line</span></div></div>
-            <div class="txt"><span class="num">No. 07</span><h3>Quotas CLI usability</h3><span class="where">Google Cloud, 2023</span><p>Pre-launch usability on a new CLI: where developers' mental models broke, and how the words needed to change.</p><span class="soon">Case study coming soon</span></div>
-          </div>
+          <a class="card row" href="work/quotas-cli.html">
+            <div class="media"><div class="art term-art" style="--tint: #2a2b22" aria-hidden="true"><span class="cover-n">07</span><div class="term"><div class="term-bar"><i></i><i></i><i></i><span>terminal</span></div><pre><span class="tp">$</span> gcloud alpha quotas quota-preferences create \
+    --service=example.googleapis.com \
+    --project=12321 \
+    --quota-id=default_limit \
+    --preferred-value=100 \
+    --dimensions=regions=us-central1<span class="cur"></span></pre></div></div></div>
+            <div class="txt"><span class="num">No. 07</span><h3>Quotas CLI usability</h3><span class="where">Google Cloud, 2023</span><p>Pre-launch usability on a new CLI: where developers' mental models broke, and how the words needed to change.</p><span class="go">Read →</span></div>
+          </a>
 
           <div class="card row is-soon">
             <div class="media"><div class="art" style="--tint: var(--d-rust)" aria-hidden="true"><span class="cover-n">08</span><svg class="cover-line" viewBox="0 0 200 80" aria-hidden="true"><path d="M0 70 L40 30 L62 50 L96 12 L130 52 L150 38 L200 72"/></svg><span class="cover-word">Maintenance</span></div></div>

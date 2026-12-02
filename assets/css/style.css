@@ -787,3 +787,58 @@ h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
 @media (hover: none) { .gallery figcaption { opacity: 1; transform: none; } }
 @media (max-width: 900px) { .gallery { height: 440px; } }
 @media (max-width: 520px) { .gallery { height: 360px; gap: 10px; } }
+
+
+/* ==========================================================================
+   MODERN ZINE LAYER
+   ========================================================================== */
+@font-face { font-family: "Space Mono"; src: url("../fonts/SpaceMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("../fonts/SpaceMono-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+:root { --mono: "Space Mono", ui-monospace, Menlo, monospace; }
+
+/* mono labels everywhere */
+.eyebrow, .kicker, .card.row .num, .card.row .where, .company-head span, .j-step, .wf-n, .flip .k, .facts dt, .artifact figcaption span, .cover-n, .approach .num, .timeline .yr, .reveal .q, .rk-legend, .ww-k, .back, .nav a.link { font-family: var(--mono); letter-spacing: .06em; }
+.eyebrow { font-size: .74rem; font-weight: 700; text-transform: uppercase; color: var(--rust); }
+.eyebrow .n { font-family: var(--mono); color: var(--ink); }
+.eyebrow .n::before { content: "["; } .eyebrow .n::after { content: "]"; }
+.nav a.link { font-size: .74rem; font-weight: 700; letter-spacing: .1em; }
+.card.row .where, .company-head span { text-transform: uppercase; font-size: .78rem; letter-spacing: .1em; }
+.card.row .num { color: var(--rust); font-size: .8rem; }
+
+/* hero */
+.zine-hero { padding: 48px 0 64px; border-bottom: 2px solid var(--ink); }
+.zine-hero .wrap { grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: stretch; }
+.issue { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 26px; font-family: var(--mono); font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 8px 0; }
+.issue span + span::before { content: "—"; margin: 0 10px; color: var(--rust); }
+.zh-name { font-size: clamp(4.4rem, 10vw, 8.6rem) !important; font-weight: 700; text-transform: uppercase; letter-spacing: -.055em !important; line-height: .84 !important; margin: 0; }
+.cutout { margin: 22px 0 0; font-weight: 700; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.5; }
+.cutout span { background: var(--ink); color: var(--bg); padding: 3px 9px; box-decoration-break: clone; -webkit-box-decoration-break: clone; display: inline; }
+.cutout span:first-child { transform: rotate(-1.5deg); display: inline-block; }
+.cutout span:last-child { background: var(--rust); display: inline-block; transform: rotate(1deg); margin-top: 6px; }
+.zine-hero .lede { margin: 22px 0 28px; font-size: 1.05rem; }
+.status-mono { margin: 24px 0 0; font-family: var(--mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); display: flex; align-items: center; }
+
+/* duotone photos */
+.duo-grid { height: auto; min-height: 560px; }
+.duo { background: var(--tone, #e8b9b0); isolation: isolate; }
+.duo img { filter: grayscale(1) contrast(1.2) brightness(1.05); mix-blend-mode: multiply; transition: filter .6s var(--ease), transform .8s var(--ease); }
+.duo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(36,37,29,.55) 1px, transparent 1.3px); background-size: 4px 4px; mix-blend-mode: multiply; opacity: .28; transition: opacity .6s; }
+.duo:hover img { filter: none; mix-blend-mode: normal; }
+.duo:hover::after { opacity: 0; }
+.duo figcaption { opacity: 1 !important; transform: none !important; background: var(--bg) !important; color: var(--ink) !important; backdrop-filter: none !important; border-radius: 0 !important; font-family: var(--mono); font-size: .66rem !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px !important; left: 10px !important; bottom: 10px !important; z-index: 2; }
+.duo { border-radius: 0 !important; }
+@media (max-width: 900px) { .duo-grid { min-height: 440px; } .zine-hero .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .duo-grid { min-height: 380px; } }
+
+/* project covers get a halftone */
+.card.row .media { border-radius: 0; position: relative; }
+.card.row .media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(0,0,0,.35) 1px, transparent 1.3px); background-size: 4px 4px; mix-blend-mode: soft-light; opacity: .6; }
+.card.row .media .art { border-radius: 0; }
+.company-head { border-bottom: 2px solid var(--ink); }
+.section-head h2 { text-transform: none; }
+
+/* approach cards: zine slips */
+.approach .item { border-radius: 0; border-top: 0; border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); background-image: none; transform: none !important; }
+.approach .item:hover { transform: translate(-2px,-2px) !important; box-shadow: 6px 6px 0 var(--ink); }
+.zine-hero + .marquee { margin-top: 0; }
+@media (max-width: 520px) { .duo figcaption { font-size: .58rem !important; white-space: nowrap; } .issue span + span::before { margin: 0 6px; } }

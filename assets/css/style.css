@@ -661,3 +661,57 @@ a.card:hover .term { transform: translateY(-4px); }
 .wf-pain span { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--ink-3); margin-bottom: 6px; }
 @media (max-width: 1000px) { .workflow { grid-template-columns: 1fr 1fr; } .wf-step::after { display: none; } }
 @media (max-width: 560px) { .workflow { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   READABILITY LAYER — all DM Sans, larger and darker text
+   ========================================================================== */
+:root { --display: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --serif: var(--display); --ink-2: #3d3b31; --ink-3: #6b6757; }
+body { font-size: 18px; line-height: 1.65; }
+h1, h2, h3, .company-head h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+h1 { font-size: clamp(2.6rem, 5.6vw, 4.6rem); }
+.hero h1 { font-size: clamp(2.3rem, 4.2vw, 3.6rem); letter-spacing: -.04em; }
+h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+.serif { font-family: var(--display); font-style: normal; font-weight: 600; }
+.eyebrow { font-family: var(--display); font-size: .78rem; letter-spacing: .14em; font-weight: 600; color: var(--ink-3); }
+.eyebrow .n { font-family: var(--display); font-style: normal; font-size: .78rem; font-weight: 700; }
+.kicker { font-family: var(--display); font-size: .82rem; letter-spacing: .14em; font-weight: 600; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: -.02em; }
+.nav a.link { font-family: var(--display); font-size: .82rem; letter-spacing: .12em; font-weight: 600; }
+.hero .lede, .cs-hero .summary, .two .body, .about-hero .bio p { color: var(--ink-2); font-size: 1.15rem; }
+.card.row p, .flip .p, .j-col p, .wf-pain, .impact p, .approach p, .artifact figcaption { color: var(--ink-2); font-size: 1.02rem; }
+.card.row .num, .j-step, .wf-n, .artifact figcaption span { font-family: var(--display); font-style: normal; font-weight: 700; font-size: .9rem; letter-spacing: .04em; }
+.card.row h3 { font-size: clamp(2rem, 3.2vw, 2.7rem); }
+.card.row .where, .company-head span { font-family: var(--display); font-style: normal; font-size: 1rem; color: var(--ink-3); }
+.card.row .go, .card.row .soon { font-family: var(--display); font-size: .85rem; font-weight: 700; letter-spacing: .12em; }
+.cover-word { font-family: var(--display); font-style: normal; font-weight: 700; letter-spacing: -.045em; font-size: clamp(2.6rem, 5vw, 4rem); }
+.cs-cover .cover-word { font-size: clamp(3rem, 8vw, 6rem); }
+.bigword { font-family: var(--display); font-style: normal; font-weight: 700; letter-spacing: -.06em; font-size: clamp(6rem, 17vw, 13rem); }
+.marquee li { font-family: var(--display); font-weight: 500; font-size: clamp(1.4rem, 2.4vw, 2rem); letter-spacing: -.02em; }
+.marquee li.s { font-family: var(--display); font-style: normal; }
+.question { font-family: var(--display); font-style: normal; font-weight: 500; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.3; letter-spacing: -.02em; }
+.two h2 { font-size: 1.6rem; }
+.flip .stat { font-family: var(--display); font-weight: 700; font-size: 2.2rem; letter-spacing: -.04em; }
+.flip .h { font-size: 1.08rem; }
+.j-col h3, .wf-step h3 { font-size: 1.35rem; letter-spacing: -.02em; }
+.j-labels text { font-family: "DM Sans", sans-serif; font-style: normal; font-weight: 600; font-size: 18px; }
+.rk-name { font-family: var(--display); font-weight: 600; font-size: 1.15rem; }
+.rk-me .rk-name { font-style: normal; }
+.ww-k { font-family: var(--display); font-style: normal; font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+.ww-col h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+.approach h3 { font-size: 1.35rem; }
+.approach .num { font-family: var(--display); font-style: normal; font-weight: 700; font-size: .9rem; }
+.impact h3 { font-size: 1.2rem; }
+.timeline .role { font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
+.timeline .yr { font-family: var(--display); font-weight: 600; font-size: .95rem; }
+.reveal .a { font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
+.photo-wall .pc { font-family: var(--display); font-weight: 600; font-size: .95rem; }
+.pola .cap { font-family: var(--display); font-weight: 600; font-size: .9rem; }
+.pola .cap small, .photo-wall .pc small { font-weight: 400; }
+.ticket .t1 { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -.02em; }
+.card-note b { font-family: var(--display); font-weight: 700; font-size: 1.05rem; }
+.stamp { font-family: var(--display); font-weight: 600; font-size: .7rem; }
+.stamp span { font-family: var(--display); font-style: normal; font-weight: 700; font-size: 1.2rem; }
+.cs-cover-frame .cap, .about-hero .photo figcaption { font-family: var(--display); font-size: 1rem; font-weight: 600; }
+.cs-cover-frame .cap i, .about-hero .photo figcaption i { font-style: normal; font-weight: 400; }
+.contact .panel h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+.lightbox figcaption { font-family: var(--display); font-size: 1rem; }

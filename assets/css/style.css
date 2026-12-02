@@ -715,3 +715,10 @@ h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
 .cs-cover-frame .cap i, .about-hero .photo figcaption i { font-style: normal; font-weight: 400; }
 .contact .panel h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
 .lightbox figcaption { font-family: var(--display); font-size: 1rem; }
+
+/* Collage: photos only */
+.collage { height: 540px; }
+.c-me { width: 270px; left: 26%; top: 50px; }
+.c-land { width: 200px; right: 0; top: 24px; }
+.c-land2 { width: 180px; left: 0; top: 270px; }
+@media (max-width: 900px) { .collage { height: 480px; } .c-me { width: 220px; left: 24%; } .c-land { width: 150px; } .c-land2 { width: 140px; top: 260px; } }

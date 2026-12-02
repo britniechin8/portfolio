@@ -566,3 +566,39 @@ a.card.row:hover { transform: none; box-shadow: none; }
 
 .cs-cover .cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cs-cover:has(.cover-img) .cover-n { display: none; }
+
+/* Case study artifacts */
+.artifacts { display: grid; gap: 48px; }
+.artifact { margin: 0; }
+.artifact img { width: 100%; border-radius: 4px; box-shadow: 0 1px 2px rgba(36,37,29,.08), 0 18px 40px rgba(36,37,29,.1); background: var(--paper); }
+.artifact figcaption { margin-top: 14px; color: var(--ink-2); font-size: .98rem; max-width: 46em; }
+.artifact figcaption span { font-family: var(--display); font-style: italic; color: var(--rust); font-size: 1.15rem; margin-right: 6px; }
+
+/* Trust journey */
+.journey { position: relative; background: var(--paper); padding: 40px 36px 36px; border-radius: 4px; box-shadow: 0 1px 2px rgba(36,37,29,.06), 0 18px 40px rgba(36,37,29,.08); }
+.j-line, .j-labels { position: absolute; left: 36px; right: 36px; top: 120px; width: calc(100% - 72px); height: 230px; pointer-events: none; overflow: visible; }
+.j-line path { fill: none; stroke: var(--rust); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.j-line .mid { stroke: var(--line); stroke-dasharray: 4 6; vector-effect: non-scaling-stroke; }
+.j-line circle { vector-effect: non-scaling-stroke; stroke: var(--paper); stroke-width: 3; }
+.j-line circle.dip { fill: var(--rust); }
+.j-line circle.up { fill: var(--accent); }
+.j-labels text { font-family: var(--display); font-style: italic; font-size: 22px; fill: var(--ink); }
+.j-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; position: relative; }
+.j-col { display: flex; flex-direction: column; }
+.j-step { font-family: var(--display); font-style: italic; color: var(--rust); font-size: 1.1rem; }
+.j-col h3 { font-size: 1.9rem; margin: 2px 0 0; }
+.j-shot { height: 250px; margin: 250px 0 20px; display: grid; place-items: center; background: var(--soft); border-radius: 4px; padding: 16px; }
+.j-shot { overflow: hidden; }
+.j-shot img { height: 218px; width: auto; max-width: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 8px 20px rgba(36,37,29,.14); transition: transform .4s var(--ease); }
+.j-col:hover .j-shot img { transform: translateY(-4px) scale(1.03); }
+.j-feel { display: none; font-family: var(--display); font-size: 1.1rem; margin: 0 0 6px; }
+.j-feel.j-dip { color: var(--rust); } .j-feel.j-up { color: var(--accent); }
+.j-col p { margin: 0; color: var(--ink-2); font-size: .96rem; line-height: 1.55; }
+@media (max-width: 900px) {
+  .j-line, .j-labels { display: none; }
+  .j-cols { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+  .j-shot { margin: 14px 0 14px; }
+  .j-feel { display: block; }
+  .journey { padding: 28px 22px; }
+}
+@media (max-width: 560px) { .j-cols { grid-template-columns: 1fr; } }

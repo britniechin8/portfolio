@@ -1,4 +1,5 @@
 // Britnie Chin — portfolio interactions. No dependencies.
+document.documentElement.classList.add("js");
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -26,38 +27,16 @@
     }, 2600);
   }
 
-  // Draggable scrapbook board (mouse / pen, wide screens only)
-  const board = document.querySelector(".board");
-  const canDrag = () => window.matchMedia("(min-width: 901px)").matches;
-  if (board) {
-    if (canDrag()) board.classList.add("draggable");
-    let z = 20;
-    board.querySelectorAll(".item").forEach((item) => {
-      let startX, startY, baseX = 0, baseY = 0, dx = 0, dy = 0, active = false;
-      const baseTransform = getComputedStyle(item).transform === "none" ? "" : getComputedStyle(item).transform;
-      item.addEventListener("pointerdown", (e) => {
-        if (e.pointerType === "touch" || !canDrag() || e.button !== 0) return;
-        if (e.target.closest("a, button")) return;
-        active = true;
-        startX = e.clientX; startY = e.clientY;
-        item.setPointerCapture(e.pointerId);
-        item.classList.add("dragging");
-        item.style.zIndex = ++z;
-      });
-      item.addEventListener("pointermove", (e) => {
-        if (!active) return;
-        dx = baseX + e.clientX - startX;
-        dy = baseY + e.clientY - startY;
-        item.style.transform = `translate(${dx}px, ${dy}px) ${baseTransform}`;
-      });
-      const end = () => {
-        if (!active) return;
-        active = false; baseX = dx; baseY = dy;
-        item.classList.remove("dragging");
-      };
-      item.addEventListener("pointerup", end);
-      item.addEventListener("pointercancel", end);
-    });
+  // Fade sections in as they scroll into view
+  document.documentElement.classList.add("js");
+  const ups = document.querySelectorAll(".reveal-up");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    ups.forEach((el) => io.observe(el));
+  } else {
+    ups.forEach((el) => el.classList.add("in"));
   }
 
   // Flip cards (case studies)
@@ -93,10 +72,7 @@
     };
     const open = (i) => { lastFocus = document.activeElement; show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); };
     const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; lastFocus && lastFocus.focus(); };
-    buttons.forEach((b, i) => {
-      b.style.setProperty("--r", `${[-3, 2, -1.5, 3, -2.5, 1.5, -1, 2.5][i % 8]}deg`);
-      b.addEventListener("click", () => open(i));
-    });
+    buttons.forEach((b, i) => b.addEventListener("click", () => open(i)));
     lb.querySelector(".lb-close").addEventListener("click", close);
     lb.querySelector(".lb-prev").addEventListener("click", () => show(idx - 1));
     lb.querySelector(".lb-next").addEventListener("click", () => show(idx + 1));

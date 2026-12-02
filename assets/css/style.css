@@ -787,3 +787,4 @@ h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
 @media (hover: none) { .gallery figcaption { opacity: 1; transform: none; } }
 @media (max-width: 900px) { .gallery { height: 440px; } }
 @media (max-width: 520px) { .gallery { height: 360px; gap: 10px; } }
+.hero h1 { font-size: clamp(2rem, 3.3vw, 2.9rem) !important; letter-spacing: -.03em !important; line-height: 1.1 !important; max-width: 15em; }

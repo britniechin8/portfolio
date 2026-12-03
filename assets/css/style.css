@@ -1113,3 +1113,24 @@ html { scroll-behavior: smooth; }
 .bio a.jump { text-decoration: none; }
 .c3-copy { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-decoration-color: rgba(207,198,180,.35); text-underline-offset: 4px; transition: text-decoration-color .2s, color .2s; }
 .c3-copy:hover { color: #f5f0e7; text-decoration-color: currentColor; }
+
+/* ==========================================================================
+   SITE COLORS — the one place to change them.
+   These are the current values; edit a hex code here and it changes everywhere.
+   ========================================================================== */
+:root {
+  --bg: #f5f0e7;            /* page background (cream) */
+  --ink: #24251d;           /* main text */
+  --ink-2: #3d3b31;         /* body text */
+  --ink-3: #6b6757;         /* muted text */
+  --accent: #5c6b3a;        /* olive */
+  --rust: #7a2433;          /* burgundy (links, highlights) */
+  --accent-2: #7a2433;      /* burgundy, used by older rules */
+  --pink: #e7b8b0;          /* blush */
+  --mustard: #e7b8b0;       /* blush, used by older rules */
+  --forest-deep: #3c4727;   /* dark olive (contact panel) */
+  --line: #e2d9c9;          /* thin dividers */
+  --paper: #fffdf8;         /* polaroid paper */
+  /* project cover colors */
+  --d-forest: #3c4727; --d-rust: #7a2433; --d-ochre: #e3b2a9; --d-lake: #5c6b3a; --d-earth: #4a3328;
+}

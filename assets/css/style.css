@@ -1134,3 +1134,6 @@ html { scroll-behavior: smooth; }
   /* project cover colors */
   --d-forest: #3c4727; --d-rust: #7a2433; --d-ochre: #e3b2a9; --d-lake: #5c6b3a; --d-earth: #4a3328;
 }
+
+/* Returning from a case study lands on that project, clear of the sticky menu */
+.projects > .card.row[id], #more-work { scroll-margin-top: 110px; }

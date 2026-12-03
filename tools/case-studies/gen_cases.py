@@ -8,6 +8,7 @@ Run from the repo root:  python3 tools/case-studies/gen_cases.py
 """
 import json, html, re, os
 
+BACK = {"driver-onboarding": "driver-onboarding", "exclusive-offers": "exclusive-offers", "ai-dispatch": "ai-dispatch", "p2p-fundraising": "p2p-fundraising", "maintenance": "maintenance", "support-center": "more-work", "why-give": "more-work", "quotas-cli": "more-work"}
 COVERS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "covers.json")))
 
 HEAD = """<!doctype html>
@@ -55,7 +56,7 @@ FOOT = """
 def page(c, nxt):
     o = [HEAD.format(title=html.escape(c["short"]), desc=html.escape(c["summary"]))]
     o.append('<main id="main">\n  <div class="cs-hero">\n    <div class="wrap">')
-    o.append('      <a class="back" href="../#work">← All work</a>')
+    o.append(f'      <a class="back" href="../#{BACK.get(c["slug"], "work")}">← All work</a>')
     o.append('      <div class="tags">' + "".join(f'<span class="chip">{t}</span>' for t in c["tags"]) + "</div>")
     o.append(f'      <h1>{c["h1"]}</h1>')
     o.append(f'      <p class="summary">{c["summary"]}</p>')
@@ -258,7 +259,7 @@ def page(c, nxt):
     o.append(f'''
   <section style="padding-top:0">
     <div class="wrap next-cs">
-      <a class="btn ghost" href="../#work">← All work</a>
+      <a class="btn ghost" href="../#{BACK.get(c["slug"], "work")}">← All work</a>
       <a class="btn" href="{nxt[0]}.html">Next: {nxt[1]} <span class="arr">→</span></a>
     </div>
   </section>

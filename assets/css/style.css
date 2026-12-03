@@ -821,7 +821,5 @@ h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
 .facts-row .fact { background: var(--paper); border-top: 3px solid var(--d-ochre); border-radius: 2px; padding: 18px; box-shadow: 0 8px 20px rgba(36,37,29,.07); }
 .facts-row .fact .q { display: block; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--ink-3); }
 .facts-row .fact .a { display: block; margin-top: 8px; font-weight: 600; font-size: 1.1rem; line-height: 1.3; }
-.photo-wall button, .photo-wall button:hover, .photo-wall button:focus-visible { transition: none; transform: rotate(var(--r, 0deg)); }
-.photo-wall button:hover img { transform: none; }
-.cs .j-col:hover .j-shot img, .cs .wf-step:hover, .cs .rk-seg:hover { transform: none; filter: none; }
-.cs .wf-step, .cs .j-shot img { transition: none; }
+.finding, .facts-row .fact { transition: transform .3s var(--ease), box-shadow .3s; }
+.finding:hover, .facts-row .fact:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(36,37,29,.12); }

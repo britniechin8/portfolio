@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quotas CLI usability · Britnie Chin</title>
-  <meta name="description" content="Google Cloud was preparing a new command-line tool for managing quotas. Before it launched, I tested whether developers could actually use it, and where the commands and wording got in their way.">
+  <meta name="description" content="Usability research on a new Google Cloud command-line tool before launch, to see whether developers could use it without getting stuck.">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -31,65 +31,42 @@
       <a class="back" href="../#more-work">← All work</a>
       <div class="tags"><span class="chip">Usability</span><span class="chip">Developer tools</span><span class="chip">Think-aloud</span></div>
       <h1>Making a command line make sense on the first try</h1>
-      <p class="summary">Google Cloud was preparing a new command-line tool for managing quotas. Before it launched, I tested whether developers could actually use it, and where the commands and wording got in their way.</p>
+      <p class="summary">Usability research on a new Google Cloud command-line tool before launch, to see whether developers could use it without getting stuck.</p>
       <div class="cs-cover cov-ill" style="--tint: var(--d-forest)" aria-hidden="true"><span class="lab">Usability study</span><svg class="ill" viewBox="0 0 300 200"><rect x="24" y="24" width="252" height="152" rx="10"/><path d="M24 50 h252"/><circle cx="42" cy="37" r="4"/><circle cx="56" cy="37" r="4"/><circle cx="70" cy="37" r="4"/><path d="M46 80 l12 10 l-12 10"/><path d="M70 100 h70"/><path d="M46 128 h120 M46 148 h84" class="faint"/><rect x="150" y="88" width="10" height="16" class="acc"/><path d="M196 120 h56 v36 h-56z"/><path d="M212 132 c0 -7 14 -7 14 0 c0 5 -7 6 -7 11"/></svg><span class="qq">Can developers get it right the <em>first try?</em></span></div>
-      <dl class="facts"><div><dt>Company</dt><dd>Google Cloud</dd></div><div><dt>My role</dt><dd>UX Researcher</dd></div><div><dt>Timeline</dt><dd>Nov 2023</dd></div><div><dt>Method</dt><dd>90-minute moderated usability sessions (n = 5) on an alpha build</dd></div></dl>
+      <dl class="facts"><div><dt>Company</dt><dd>Google Cloud</dd></div><div><dt>My role</dt><dd>UX Researcher</dd></div><div><dt>Timeline</dt><dd>2023</dd></div><div><dt>Methods</dt><dd>Moderated think-aloud usability sessions on an early build</dd></div></dl>
     </div>
   </div>
 
   <section>
     <div class="wrap two reveal-up">
       <h2>The question</h2>
-      <p class="question">Can developers find the right command, read their quota, request an increase, and recover from an error without getting stuck?</p>
+      <p class="question">Can developers complete common tasks with the new tool on the first try?</p>
     </div>
   </section>
 
 
 
   <section style="padding-top:0">
-    <div class="wrap two reveal-up">
-      <h2>What I did</h2>
-      <div class="body"><p>Five developers used the <strong>alpha build</strong> of the CLI to complete three common tasks while thinking aloud:</p><ul><li><strong>Triage a quota:</strong> find the limit and request an increase.</li><li><strong>Manage a quota:</strong> check on the status of that request.</li><li><strong>Handle an error:</strong> read an error message and fix the problem.</li></ul></div>
+    <div class="wrap reveal-up">
+      <div class="section-head"><div><p class="eyebrow">Approach</p><h2>How I approached it</h2></div></div>
+      <ol class="approach"><li><span class="ap-n">01</span><div><h3>Tested before launch</h3><p>Running the study on an early build meant changes could still be made easily.</p></div></li><li><span class="ap-n">02</span><div><h3>Used realistic tasks</h3><p>Developers worked through common tasks while thinking aloud.</p></div></li><li><span class="ap-n">03</span><div><h3>Focused on words, not just flows</h3><p>In a command-line tool, naming and wording are the interface, so that’s where I looked closely.</p></div></li><li><span class="ap-n">04</span><div><h3>Shared findings widely</h3><p>A readout with the team turned the findings into concrete next steps.</p></div></li></ol>
     </div>
   </section>
 
   <section style="padding-top:0">
     <div class="wrap reveal-up">
-      <div class="section-head">
-        <div><p class="eyebrow">What I found</p><h2>Four things that got in the way</h2></div>
-      </div>
-      <div class="findings four">
-        <div class="finding">
-          <span class="k">Learning curve</span><span class="stat">Trial and error</span><p class="h">People guessed commands from word associations, and the names didn't match their mental model</p>
-          <div class="rec"><span class="rk">Recommendation</span><p>Name command groups so the right one is obvious from the words alone.</p></div>
-        </div>
-        <div class="finding">
-          <span class="k">Words and meanings</span><span class="stat">“Preferred?”</span><p class="h">Terms like value, preferred, and granted confused people and sent them down the wrong path</p>
-          <div class="rec"><span class="rk">Recommendation</span><p>Use plain definitions, avoid confusing terms, and explain how quotas and preferences relate.</p></div>
-        </div>
-        <div class="finding">
-          <span class="k">Quick workflow</span><span class="stat">Skim, try, move on</span><p class="h">Developers skim help and error messages to find the fix fast</p>
-          <div class="rec"><span class="rk">Recommendation</span><p>Keep help content short and scannable, and make every error message actionable.</p></div>
-        </div>
-        <div class="finding">
-          <span class="k">Help is crucial</span><span class="stat">--help</span><p class="h">Everyone leaned on --help for every task, and wished it stayed visible</p>
-          <div class="rec"><span class="rk">Recommendation</span><p>Add copy-and-paste examples for each command group so people can act right away.</p></div>
-        </div>
-      </div>
+      <div class="section-head"><div><p class="eyebrow">Impact</p><h2>What I contributed</h2></div></div>
+      <div class="impact"><div><h3>Caught issues before launch</h3><p>Gave the team time to act on usability issues ahead of release.</p></div><div><h3>Clear, practical recommendations</h3><p>Specific suggestions the team could act on right away.</p></div><div><h3>Set up follow-on work</h3><p>The study informed the research that followed.</p></div></div>
     </div>
   </section>
 
   <section style="padding-top:0">
     <div class="wrap reveal-up">
-      <div class="section-head"><div><p class="eyebrow">Impact</p><h2>What changed</h2></div></div>
-      <div class="impact"><div><h3>Changes before launch</h3><p>Recommendations for command naming, terminology, help content, and error messages, ahead of general availability.</p></div><div><h3>A lively readout</h3><p>The share-out sparked a lot of discussion, and one teammate's reaction was: “Wow, wish we learned this sooner.”</p></div><div><h3>A first study at Google</h3><p>My first UX research study at Google, and it set up the CLI and terminology work that followed.</p></div></div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap two reveal-up">
-      <h2>Looking back</h2>
-      <div class="body"><p class="note">Five sessions is a small sample, but for a command-line tool even one wrong command name stops people cold. Testing the alpha build meant the team could fix the words before they were locked in.</p></div>
+      <div class="cs-cta">
+        <p class="eyebrow">Full walkthrough</p>
+        <p class="cs-cta-t">This is a high-level overview, out of respect for Google’s confidentiality. Please reach out via email to schedule time for a full walkthrough of this work.</p>
+        <a class="cs-cta-btn" href="mailto:britniechin@gmail.com?subject=Portfolio%20walkthrough">Email me to schedule <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 

@@ -111,7 +111,7 @@ Delete the block starting `/* Custom cursor` in `style.css` to go back to the no
 ## Content rules (confidentiality)
 
 - **Amazon:** keep everything high level. No business numbers or percentages, no internal tool or team names (for example Relay, ACM, PDD, Compass), no screenshots of real UI, and no participant quotes. Participant counts and dates are fine.
-- **Google:** no customer company names. Concept mocks were removed as confidential.
+- **Google:** keep it high level, like Amazon. No customer names, no internal research artifacts (workflow maps, mocks, ratings), no findings or recommendations. Each Google and Amazon page ends with an invitation to email for a full walkthrough.
 - **Compassion:** the screens include photos of children. Keep using only the ones already approved.
 
 ---

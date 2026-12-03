@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Maintenance notifications · Britnie Chin</title>
-  <meta name="description" content="Google Cloud tells customers about planned maintenance, but those notices weren&#x27;t landing. I studied how admins and operators actually receive, triage, and act on them, and what every notice was missing.">
+  <meta name="description" content="Research into how cloud customers receive, triage, and act on planned maintenance notices, and what would make those notices easier to act on.">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -29,12 +29,11 @@
   <div class="cs-hero">
     <div class="wrap">
       <a class="back" href="../#maintenance">← All work</a>
-      <div class="tags"><span class="chip">Interviews</span><span class="chip">Workflow mapping</span><span class="chip">Concept evaluation</span><span class="chip">Ratings</span></div>
+      <div class="tags"><span class="chip">Interviews</span><span class="chip">Workflow mapping</span><span class="chip">Concept evaluation</span></div>
       <h1>What cloud admins need from a maintenance notice</h1>
-      <p class="summary">Google Cloud tells customers about planned maintenance, but those notices weren't landing. I studied how admins and operators actually receive, triage, and act on them, and what every notice was missing.</p>
-      <div class="glance"><div><span class="gl-k">The problem</span><p>Google Cloud's planned maintenance notices weren't landing. The team didn't know who handles them inside a customer's company, or what they need to act.</p></div><div><span class="gl-k">What I did</span><p>Co-led 11 remote, 60-minute interviews with architects, admins, operators, and security specialists across 9 industries, ending with feedback on design concepts.</p></div><div><span class="gl-k">The outcome</span><p>A five-stage workflow map, three questions every notice must answer, and concept feedback that validated grouping resources and pointed to what was missing.</p></div></div>
+      <p class="summary">Research into how cloud customers receive, triage, and act on planned maintenance notices, and what would make those notices easier to act on.</p>
       <div class="cs-cover cov-ill" style="--tint: var(--d-rust)" aria-hidden="true"><span class="lab">Interviews + concept evaluation</span><svg class="ill" viewBox="0 0 300 200"><rect x="40" y="40" width="140" height="132" rx="8"/><path d="M40 72 h140 M76 28 v24 M144 28 v24"/><path d="M62 96 h16 M92 96 h16 M122 96 h16 M152 96 h16 M62 120 h16 M92 120 h16 M152 120 h16 M62 144 h16 M92 144 h16 M122 144 h16"/><rect x="118" y="112" width="24" height="18" rx="3" class="acc"/><path d="M236 68 c-20 0 -26 16 -26 34 v18 l-10 12 h72 l-10 -12 v-18 c0 -18 -6 -34 -26 -34z"/><path d="M228 140 a8 8 0 0 0 16 0"/><circle cx="258" cy="66" r="9" class="acc"/></svg><span class="qq">Does this notice even <em>matter</em> to us?</span></div>
-      <dl class="facts"><div><dt>Company</dt><dd>Google Cloud</dd></div><div><dt>My role</dt><dd>UX Researcher, co-led with a second researcher</dd></div><div><dt>Timeline</dt><dd>Jan – Feb 2024</dd></div><div><dt>Participants</dt><dd>11 Google Cloud customers, 60-minute moderated remote sessions</dd></div></dl>
+      <dl class="facts"><div><dt>Company</dt><dd>Google Cloud</dd></div><div><dt>My role</dt><dd>UX Researcher, co-led with a second researcher</dd></div><div><dt>Timeline</dt><dd>2024</dd></div><div><dt>Methods</dt><dd>Moderated remote interviews with a concept evaluation</dd></div></dl>
     </div>
   </div>
 
@@ -50,90 +49,24 @@
   <section style="padding-top:0">
     <div class="wrap reveal-up">
       <div class="section-head"><div><p class="eyebrow">Approach</p><h2>How I approached it</h2></div></div>
-      <ol class="approach"><li><span class="ap-n">01</span><div><h3>Scoped to what the team could act on</h3><p>Planned maintenance only. Outages, incidents, and maintenance controls were set aside, and controls were flagged for future research.</p></div></li><li><span class="ap-n">02</span><div><h3>Recruited the people who handle notices</h3><p>Customers using two or more services on the maintenance roadmap, in roles that receive and manage notices: architects, admins, DevOps, SREs, and security engineers across 9 industries.</p></div></li><li><span class="ap-n">03</span><div><h3>Interviews, not a usability test</h3><p>We didn't yet know who handles maintenance or how a notice moves through a company. That's a workflow question, so it needed open conversations first.</p></div></li><li><span class="ap-n">04</span><div><h3>Then tested the team's concepts</h3><p>In the second half, participants reacted to design mocks: one entry per maintenance with its affected resources grouped, a description area, and project or organization views. They also rated what extra information mattered most.</p></div></li><li><span class="ap-n">05</span><div><h3>Mapped the journey across roles</h3><p>We pieced the interviews into one workflow, from setup to action, with the tools, pain points, and people at each stage.</p></div></li><li><span class="ap-n">06</span><div><h3>Turned it into team-wide recommendations</h3><p>Shared findings and next steps with two PMs, three engineers, and a UX designer, and made the workflow map a shared reference.</p></div></li></ol>
+      <ol class="approach"><li><span class="ap-n">01</span><div><h3>Scoped to what the team could act on</h3><p>Kept the study focused on planned maintenance so it could go deep.</p></div></li><li><span class="ap-n">02</span><div><h3>Talked to everyone a notice touches</h3><p>Architects, admins, operators, and security specialists, since a notice passes through several people before anyone acts.</p></div></li><li><span class="ap-n">03</span><div><h3>Interviews first, then concepts</h3><p>Understanding the real workflow came first; feedback on early design ideas came second.</p></div></li><li><span class="ap-n">04</span><div><h3>Mapped the journey across roles</h3><p>Pieced the interviews into one shared picture of how maintenance is handled, from first notice to action.</p></div></li></ol>
     </div>
   </section>
 
   <section style="padding-top:0">
     <div class="wrap reveal-up">
-      <div class="section-head"><div><p class="eyebrow">The workflow</p><h2>A notice's journey through a company</h2></div><p class="muted">Receiving and triaging start with one person, then become a team effort.</p></div>
-      <ol class="workflow"><li class="wf-step"><span class="wf-n">01</span><h3>Set up</h3><p class="wf-who">Platform admins, senior ops</p><p class="wf-pain"><span>Pain point</span>Notification rules are a black box. Most people inherit rules someone else set up, or don't know they can.</p></li><li class="wf-step"><span class="wf-n">02</span><h3>Receive</h3><p class="wf-who">Admins, architects, operators</p><p class="wf-pain"><span>Pain point</span>Notices arrive in many places at once: email, Slack, Teams, ticketing tools. Important ones get missed.</p></li><li class="wf-step"><span class="wf-n">03</span><h3>Triage</h3><p class="wf-who">Admins, operators, security</p><p class="wf-pain"><span>Pain point</span>Impact is vague and not personalized, so teams meet just to work out whether it matters.</p></li><li class="wf-step"><span class="wf-n">04</span><h3>Communicate</h3><p class="wf-who">Central ops teams</p><p class="wf-pain"><span>Pain point</span>It isn't always clear which team owns the affected resource, so notices get forwarded around.</p></li><li class="wf-step"><span class="wf-n">05</span><h3>Act</h3><p class="wf-who">App developers, SREs</p><p class="wf-pain"><span>Pain point</span>Teams build failovers or ship updates to keep the business running through the maintenance.</p></li></ol>
+      <div class="section-head"><div><p class="eyebrow">Impact</p><h2>What I contributed</h2></div></div>
+      <div class="impact"><div><h3>A shared picture of the workflow</h3><p>Gave product, design, and engineering a common reference for how customers handle maintenance.</p></div><div><h3>Clear criteria for notices</h3><p>Defined what a notice needs to tell people so they can act.</p></div><div><h3>Direction for the design</h3><p>Feedback that helped guide the team’s next iteration.</p></div></div>
     </div>
   </section>
 
   <section style="padding-top:0">
     <div class="wrap reveal-up">
-      <div class="section-head">
-        <div><p class="eyebrow">What I found</p><h2>Every notice has to answer three questions</h2></div>
+      <div class="cs-cta">
+        <p class="eyebrow">Full walkthrough</p>
+        <p class="cs-cta-t">This is a high-level overview, out of respect for Google’s confidentiality. Please reach out via email to schedule time for a full walkthrough of this work.</p>
+        <a class="cs-cta-btn" href="mailto:britniechin@gmail.com?subject=Portfolio%20walkthrough">Email me to schedule <span aria-hidden="true">→</span></a>
       </div>
-      <div class="findings">
-        <div class="finding">
-          <span class="k">Question 1</span><span class="stat">Relevance</span><p class="h">Does this maintenance affect our business at all?</p>
-          <div class="rec"><span class="rk">Recommendation</span><p>Lead with whether it touches the customer's own resources, so people can skip what doesn't apply.</p></div>
-        </div>
-        <div class="finding">
-          <span class="k">Question 2</span><span class="stat">Severity</span><p class="h">What's being disrupted, how badly, and for how long?</p>
-          <div class="rec"><span class="rk">Recommendation</span><p>Show severity and expected disruption up front, so teams can route it to the right tier.</p></div>
-        </div>
-        <div class="finding">
-          <span class="k">Question 3</span><span class="stat">Action</span><p class="h">What does Google Cloud recommend we do?</p>
-          <div class="rec"><span class="rk">Recommendation</span><p>End every notice with a clear next step, not just an announcement.</p></div>
-        </div>
-        <div class="finding">
-          <span class="k">Setup</span><span class="stat">Black box</span><p class="h">Most people inherited notification rules, or didn't know they could set them</p>
-          <div class="rec"><span class="rk">What it means</span><p>The right people were often missing from the list, and setup worked differently across products.</p></div>
-        </div>
-        <div class="finding">
-          <span class="k">Concepts</span><span class="stat">Mostly yes</span><p class="h">Grouping resources under one maintenance landed well</p>
-          <div class="rec"><span class="rk">What it means</span><p>But every team triages differently. Participants wanted to customize the view and get next steps in the description.</p></div>
-        </div>
-        <div class="finding">
-          <span class="k">Across the workflow</span><span class="stat">Everywhere</span><p class="h">Notices scattered across many tools made it easy to miss the critical ones</p>
-          <div class="rec"><span class="rk">Recommendation</span><p>Give customers one reliable place to see and filter maintenance, and make rules easy to set up.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap reveal-up">
-      <div class="section-head"><div><p class="eyebrow">Mixed methods</p><h2>What participants wanted added</h2></div><p class="muted">At the end of each session, participants rated extra information for the maintenance dashboard from 1 (not important) to 5 (very important). Average of 9 who rated.</p></div>
-      <ol class="rating"><li><span class="rt-n">End-of-life notices</span><span class="rt-bar"><i style="width:89%"></i></span><span class="rt-v">4.4</span></li><li><span class="rt-n">Versioning information</span><span class="rt-bar"><i style="width:78%"></i></span><span class="rt-v">3.9</span></li><li><span class="rt-n">Release notes</span><span class="rt-bar"><i style="width:78%"></i></span><span class="rt-v">3.9</span></li><li><span class="rt-n">Linked or embedded notes</span><span class="rt-bar"><i style="width:76%"></i></span><span class="rt-v">3.8</span></li><li><span class="rt-n">Links to other controls</span><span class="rt-bar"><i style="width:75%"></i></span><span class="rt-v">3.8</span></li></ol>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap reveal-up">
-      <div class="section-head"><div><p class="eyebrow">Recommendations</p><h2>What I recommended</h2></div></div>
-      <p class="rc-main">Make every notice answer three questions, relevance, severity, and recommended action, and make it consistent across products.</p>
-      <ul class="recs"><li><span class="rc-t">Consistent notification setup across Google Cloud products</span><span class="rc-p">Setup</span></li><li><span class="rc-t">Relevance, disruption severity, and recommended action in every notice</span><span class="rc-p">Content</span></li><li><span class="rc-t">One reliable place to check planned maintenance</span><span class="rc-p">Single source</span></li><li><span class="rc-t">Let teams customize how maintenance is grouped, sorted, and filtered</span><span class="rc-p">Concepts</span></li><li><span class="rc-t">A next-steps area in each description: what to do, who to tell, where to get help</span><span class="rc-p">Concepts</span></li></ul>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap reveal-up">
-      <div class="section-head"><div><p class="eyebrow">Impact</p><h2>What it gave the team</h2></div></div>
-      <div class="impact"><div><h3>Mapped the workflow</h3><p>A shared picture of who handles maintenance, in what order, and with which tools.</p></div><div><h3>Defined what a notice needs</h3><p>Relevance, severity, and recommended action became the bar for notification content.</p></div><div><h3>Steered the concepts</h3><p>Validated grouping resources per maintenance, and showed the need for customizable views and clear next steps.</p></div><div><h3>Set up what's next</h3><p>Who sets up rules, whether the new views replace or supplement email, and where AI could help judge criticality.</p></div></div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap reveal-up">
-      <figure class="partner-quote"><blockquote>“Those are super complex spaces and it’s impressive that you were able to jump in and gather valuable insights!”</blockquote><figcaption>UX Designer, Google Cloud · my design partner on this study</figcaption></figure>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap reveal-up">
-      <div class="section-head"><div><p class="eyebrow">From the work</p><h2>Screens and artifacts</h2></div></div>
-      <div class="artifacts"><figure class="artifact"><img src="../assets/img/work/maintenance-workflow.jpg" alt="Workflow map of planned maintenance notifications across set up, receive, triage, communicate, and act, with tools, pain points, and user roles" loading="lazy"><figcaption><span>Fig. 1</span> The workflow map: what happens at each stage, the tools people use, top pain points, and who's involved.</figcaption></figure><figure class="artifact"><img src="../assets/img/work/maintenance-flow.jpg" alt="Flow diagram showing how maintenance notifications move from receipt through triage to the responsible teams" loading="lazy"><figcaption><span>Fig. 2</span> How a notice flows from the people who receive it to the teams responsible for acting on it.</figcaption></figure></div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap reveal-up">
-      <div class="section-head"><div><p class="eyebrow">Looking back</p><h2>Limits, lessons, and what's next</h2></div></div>
-      <div class="reflect"><div class="rf-col"><h3>Limitations</h3><ul><li>Setup stayed a hypothesis. We didn't reach the people who configure notification rules.</li><li>Participants described their workflows rather than being observed during a real maintenance event.</li><li>Mocks were seen outside email, where every participant actually tracks maintenance.</li></ul></div><div class="rf-col"><h3>What I learned</h3><ul><li>A notice isn't read by one person. Designing for the whole chain matters more than the first reader.</li><li>Simple questions make strong design criteria. Relevance, severity, and action were easy for every team to use.</li><li>Pairing workflow interviews with concept feedback showed why the concepts did or didn't fit.</li></ul></div><div class="rf-col"><h3>What I'd do next</h3><ul><li>Recruit the people who set up notification rules.</li><li>Test whether the new views replace email or supplement it.</li><li>Explore AI that flags which maintenance is critical, which a few participants asked for.</li></ul></div></div>
     </div>
   </section>
 

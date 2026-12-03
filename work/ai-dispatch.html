@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI dispatch assistant · Britnie Chin</title>
-  <meta name="description" content="Early research for an AI dispatch assistant. I talked with carriers about their day, then about which parts they&#x27;d happily hand to AI, and which they never would.">
+  <meta name="description" content="The team was exploring an AI assistant that could act for small carriers in dispatch and operations. Before defining a first version, I set out to learn what carriers want it to do, what it should only suggest, and what it should never touch.">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -29,27 +29,35 @@
   <div class="cs-hero">
     <div class="wrap">
       <a class="back" href="../#work">← All work</a>
-      <div class="tags"><span class="chip">Interviews</span><span class="chip">Human-AI trust</span><span class="chip">Generative</span></div>
-      <h1>An AI assistant for carrier dispatch</h1>
-      <p class="summary">Early research for an AI dispatch assistant. I talked with carriers about their day, then about which parts they'd happily hand to AI, and which they never would.</p>
+      <div class="tags"><span class="chip">Generative interviews</span><span class="chip">Human-AI trust</span><span class="chip">AI product strategy</span></div>
+      <h1>Defining where AI should act for carriers</h1>
+      <p class="summary">The team was exploring an AI assistant that could act for small carriers in dispatch and operations. Before defining a first version, I set out to learn what carriers want it to do, what it should only suggest, and what it should never touch.</p>
+      <div class="glance"><div><span class="gl-k">The problem</span><p>An assistant that books the wrong load or mishandles a dispute could hurt a carrier's score and business. The team needed to know where carriers would trust AI to act.</p></div><div><span class="gl-k">What I did</span><p>Designed and ran generative interviews with 6 carriers, walking through real workflows to map where they'd hand off control.</p></div><div><span class="gl-k">The outcome</span><p>A map of what carriers will delegate, allow within limits, or never hand over, plus four first-version use cases and seven design principles.</p></div></div>
       <div class="cs-cover cov-ill" style="--tint: var(--d-rust)" aria-hidden="true"><span class="lab">Interviews · early stage</span><svg class="ill" viewBox="0 0 300 200"><path d="M70 38 C 72 70, 86 84, 118 86 C 86 88, 72 102, 70 134 C 68 102, 54 88, 22 86 C 54 84, 68 70, 70 38Z" class="acc"/><path d="M118 34 c1 10 5 14 15 15 c-10 1 -14 5 -15 15 c-1 -10 -5 -14 -15 -15 c10 -1 14 -5 15 -15z"/><path d="M154 10 V 190" stroke-dasharray="6 8"/><rect x="196" y="82" width="76" height="62" rx="8"/><path d="M212 82 v-18 a22 22 0 0 1 44 0 v18"/><circle cx="234" cy="108" r="7"/><path d="M234 115 v12"/></svg><span class="qq">Where’s the <em>line?</em></span></div>
-      <dl class="facts"><div><dt>Company</dt><dd>Amazon</dd></div><div><dt>My role</dt><dd>UX Researcher</dd></div><div><dt>Timeline</dt><dd>2026</dd></div><div><dt>Method</dt><dd>Interviews with carriers (early-stage)</dd></div></dl>
+      <dl class="facts"><div><dt>Company</dt><dd>Amazon</dd></div><div><dt>My role</dt><dd>UX Researcher: study plan, moderation, synthesis</dd></div><div><dt>Timeline</dt><dd>Mar 2026</dd></div><div><dt>Participants</dt><dd>6 carriers, first round of an ongoing study</dd></div></dl>
     </div>
   </div>
 
   <section>
     <div class="wrap two reveal-up">
       <h2>The question</h2>
-      <p class="question">Where would an AI assistant actually save carriers time, and where would it cost their trust?</p>
+      <p class="question">Where would carriers let an AI assistant act for them, and what would it take to earn that trust?</p>
     </div>
   </section>
 
 
 
   <section style="padding-top:0">
-    <div class="wrap two reveal-up">
-      <h2>What I did</h2>
-      <div class="body"><p>One-on-one interviews with carriers. First I mapped how they spend their day and where time disappears. Then we walked through specific AI use cases: what they'd trust it to do, what they'd want to approve, and what was off the table.</p></div>
+    <div class="wrap reveal-up">
+      <div class="section-head"><div><p class="eyebrow">Approach</p><h2>How I approached it</h2></div></div>
+      <ol class="approach"><li><span class="ap-n">01</span><div><h3>Built the guide around the team's decisions</h3><p>Five objectives, from hidden inefficiencies to what “agentic” means for a small carrier, mapped to a three-part, 30-minute interview.</p></div></li><li><span class="ap-n">02</span><div><h3>Made trust concrete</h3><p>Instead of asking whether carriers would “use AI,” I walked them through booking, dispatch, and disputes and asked where they'd hand off control. That produced a map, not general sentiment.</p></div></li><li><span class="ap-n">03</span><div><h3>Prioritized with capability cards</h3><p>Carriers sorted five capabilities into what they'd use daily, never, and first, which pointed to the strongest first-version candidates.</p></div></li><li><span class="ap-n">04</span><div><h3>Looked at what they'd already built</h3><p>I asked about AI tools carriers already use alongside the platform, to see what they were solving on their own.</p></div></li><li><span class="ap-n">05</span><div><h3>Weighed burden against willingness</h3><p>Each use case was judged on how much time it costs carriers today and how willing they were to hand it off.</p></div></li><li><span class="ap-n">06</span><div><h3>Turned trust into requirements</h3><p>What carriers needed in order to trust the assistant became design principles the team could build against.</p></div></li></ol>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap reveal-up">
+      <div class="section-head"><div><p class="eyebrow">The trust map</p><h2>Trust depended on the task</h2></div><p class="muted">Carriers were comfortable with AI that informs and alerts, and far more cautious about AI that decides.</p></div>
+      <div class="ww three"><div class="ww-col"><span class="ww-k">Clear yes</span><h3>Let AI handle it</h3><ul><li>Disputes, emails, and issue reports</li><li>Around-the-clock help with route and driver problems</li><li>Proactive alerts on loads, weather, and schedule changes</li></ul></div><div class="ww-col"><span class="ww-k">Conditional</span><h3>Only within my limits</h3><ul><li>Booking loads, with strict criteria and rates the carrier sets</li><li>Contracts more readily than one-off loads, since they have fewer variables</li></ul></div><div class="ww-col"><span class="ww-k">Hard no</span><h3>Never on its own</h3><ul><li>Government compliance portals</li><li>Anything that touches their money</li></ul></div></div>
     </div>
   </section>
 
@@ -58,22 +66,30 @@
       <div class="section-head">
         <div><p class="eyebrow">What I found</p><h2>Key findings</h2></div>
       </div>
-      <div class="findings four">
+      <div class="findings">
         <div class="finding">
-          <span class="k">Welcome</span><span class="stat">Yes</span><p class="h">Proactive alerts, so carriers don't have to watch for loads all day</p>
-          <div class="rec"><span class="rk">What it means</span><p>The top use case. Carriers want AI to surface the right opportunities at the right time.</p></div>
+          <span class="k">Biggest burden</span><span class="stat">Hours a day</span><p class="h">Watching the load board is the biggest drain</p>
+          <div class="rec"><span class="rk">What it means</span><p>With no alerts, carriers watch constantly, and some book loads while driving.</p></div>
         </div>
         <div class="finding">
-          <span class="k">Welcome</span><span class="stat">Yes</span><p class="h">Help with time-consuming disputes</p>
-          <div class="rec"><span class="rk">What it means</span><p>Carriers were open to AI gathering information and drafting, with a person still in charge.</p></div>
+          <span class="k">Second burden</span><span class="stat">Disputes</span><p class="h">Every dispute means slow, tedious research</p>
+          <div class="rec"><span class="rk">What it means</span><p>Carriers called it the most nagging part of the job and were eager to hand it off.</p></div>
         </div>
         <div class="finding">
-          <span class="k">Limits</span><span class="stat">Not alone</span><p class="h">Booking loads on its own</p>
-          <div class="rec"><span class="rk">What it means</span><p>Carriers want the final say on what their trucks commit to.</p></div>
+          <span class="k">Live problems</span><span class="stat">Alone</span><p class="h">Carriers are on their own when something goes wrong mid-load</p>
+          <div class="rec"><span class="rk">What it means</span><p>Support is slow, especially at night. They want help checking conditions and recovering fast.</p></div>
         </div>
         <div class="finding">
-          <span class="k">Hard line</span><span class="stat">Never</span><p class="h">AI on government compliance sites</p>
-          <div class="rec"><span class="rk">What it means</span><p>The risk of getting compliance wrong is too high to hand over.</p></div>
+          <span class="k">Accountability</span><span class="stat">Consequences</span><p class="h">The fear wasn't AI making a mistake. It was paying for it.</p>
+          <div class="rec"><span class="rk">What it means</span><p>Every action has to be reported right away, explained, reversible, and kept from hurting their score.</p></div>
+        </div>
+        <div class="finding">
+          <span class="k">Competitive edge</span><span class="stat">Their tool</span><p class="h">Some carriers don't want AI to level the field</p>
+          <div class="rec"><span class="rk">What it means</span><p>They've built an edge finding good loads. The assistant has to amplify their expertise, not replace it.</p></div>
+        </div>
+        <div class="finding">
+          <span class="k">Communication</span><span class="stat">Proactive</span><p class="h">Carriers want gaps caught before they escalate</p>
+          <div class="rec"><span class="rk">What it means</span><p>Breakdowns between drivers, facilities, and operations cause delays an assistant could flag early.</p></div>
         </div>
       </div>
     </div>
@@ -81,15 +97,30 @@
 
   <section style="padding-top:0">
     <div class="wrap reveal-up">
-      <div class="section-head"><div><p class="eyebrow">Impact</p><h2>What changed</h2></div></div>
-      <div class="impact"><div><h3>Mapped the use cases</h3><p>Identified where AI could help most: alerts, disputes, onboarding, and compliance tracking.</p></div><div><h3>Drew the boundaries</h3><p>Gave the team clear guardrails on autonomy before anything was designed.</p></div><div><h3>Connected UX to AI</h3><p>Showed how product adoption and AI plans depend on each other.</p></div></div>
+      <div class="section-head"><div><p class="eyebrow">Recommendations</p><h2>What I recommended</h2></div></div>
+      <p class="rc-main">Start by informing, then earn the right to act. Four use cases stood out for a first version.</p>
+      <ul class="recs"><li><span class="rc-t">Load alerts, with booking only inside carrier-set limits</span><span class="rc-p">Alert first</span></li><li><span class="rc-t">A dispute assistant that drafts and follows up on cases</span><span class="rc-p">High autonomy</span></li><li><span class="rc-t">A guide that walks new drivers through setup and training</span><span class="rc-p">High autonomy</span></li><li><span class="rc-t">A compliance tracker that flags deadlines before they cause suspensions</span><span class="rc-p">Alert only</span></li></ul>
     </div>
   </section>
 
   <section style="padding-top:0">
-    <div class="wrap two reveal-up">
-      <h2>In a review</h2>
-      <div class="body"><p class="note">This is a high-level overview. I'm happy to walk through the details, decisions, and tradeoffs in a portfolio review.</p></div>
+    <div class="wrap reveal-up">
+      <div class="section-head"><div><p class="eyebrow">Design principles</p><h2>Principles I proposed</h2></div></div>
+      <ol class="approach"><li><span class="ap-n">01</span><div><h3>Inform before acting</h3><p>Lead with monitoring and alerts. Earn the right to act.</p></div></li><li><span class="ap-n">02</span><div><h3>Carrier-set limits</h3><p>Carriers set the criteria and rates. The AI never books outside them.</p></div></li><li><span class="ap-n">03</span><div><h3>No silent actions</h3><p>Report every action right away, saying what was done and why.</p></div></li><li><span class="ap-n">04</span><div><h3>Always reversible</h3><p>Every action can be reviewed, changed, or undone.</p></div></li><li><span class="ap-n">05</span><div><h3>Protect the score</h3><p>The AI's mistakes must never hurt the carrier's performance score.</p></div></li><li><span class="ap-n">06</span><div><h3>Respect the hard lines</h3><p>Compliance systems and money stay off-limits to autonomous action.</p></div></li><li><span class="ap-n">07</span><div><h3>Their tool, their edge</h3><p>Amplify the carrier's expertise instead of replacing it.</p></div></li></ol>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap reveal-up">
+      <div class="section-head"><div><p class="eyebrow">Impact</p><h2>What it gave the team</h2></div><p class="muted">This is an ongoing study. These results come from its first round.</p></div>
+      <div class="impact"><div><h3>Mapped automation boundaries</h3><p>A concrete map of what carriers will delegate, accept with limits, or never hand over, instead of general sentiment about AI.</p></div><div><h3>Prioritized first-version use cases</h3><p>Four high-value use cases, each tied to how much time it costs carriers today.</p></div><div><h3>Turned trust into requirements</h3><p>Immediate notice, reversibility, and score protection became product requirements, not afterthoughts.</p></div><div><h3>Found a hidden adoption barrier</h3><p>The competitive-edge concern, which a feature survey would likely have missed.</p></div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap reveal-up">
+      <div class="section-head"><div><p class="eyebrow">Looking back</p><h2>Limits, lessons, and what's next</h2></div></div>
+      <div class="reflect"><div class="rf-col"><h3>Limitations</h3><ul><li>Six interviews from the first round of an ongoing study. The findings are directional, and the plan targets 15 to 20 carriers.</li><li>The sample needs more range in fleet size, region, and experience.</li><li>Carriers reacted to descriptions, not a working assistant. Stated trust and real delegation can differ.</li></ul></div><div class="rf-col"><h3>What I learned</h3><ul><li>Make abstract trust concrete. “Would you let it book this load?” gets clearer answers than “How do you feel about AI?”</li><li>The fear is the consequence, not the error. That changes what the product has to get right.</li><li>Design for earned autonomy. An assistant that starts by alerting can build a track record and earn more.</li></ul></div><div class="rf-col"><h3>What's next</h3><ul><li>Expand to 15 to 20 carriers across fleet sizes, regions, and experience.</li><li>Define the booking criteria and error-recovery requirements carriers need before trusting AI to book.</li><li>Concept-test the top use cases and prototype proactive alerts.</li></ul></div></div>
     </div>
   </section>
 

@@ -929,3 +929,12 @@ a.card:hover .cov-ill .ill { transform: translateY(-4px) rotate(-1deg); }
 .partner-quote blockquote { margin: 0; font-size: clamp(1.25rem, 2.3vw, 1.7rem); font-weight: 500; line-height: 1.35; letter-spacing: -.02em; max-width: 34em; }
 .partner-quote figcaption { margin-top: 18px; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: #e7b8b0; font-weight: 600; }
 @media (max-width: 600px) { .partner-quote { padding: 26px 24px; } }
+
+/* Three-zone trust map */
+.ww.three { grid-template-columns: repeat(3, 1fr); }
+.ww.three .ww-col:nth-child(1) { background: var(--d-forest); color: #f3eee3; }
+.ww.three .ww-col:nth-child(2) { background: var(--pink); color: #4a1520; }
+.ww.three .ww-col:nth-child(3) { background: var(--rust); color: #f6e9e6; }
+.ww.three .ww-col { padding: 32px 30px 28px; }
+.ww.three .ww-col h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+@media (max-width: 860px) { .ww.three { grid-template-columns: 1fr; } }

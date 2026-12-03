@@ -976,3 +976,13 @@ body { line-height: 1.6; }
 .body a, .bio a, .note a { text-decoration: underline; text-underline-offset: 3px; }
 /* Five facts fit on one row */
 @media (min-width: 761px) { .facts:has(> div:nth-child(5)) { grid-template-columns: 1fr 1.3fr .8fr 1fr 1fr; } }
+
+/* Ratings bars */
+.rating { list-style: none; margin: 0; padding: 0; max-width: 820px; }
+.rating li { display: grid; grid-template-columns: 220px 1fr 48px; gap: 18px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.rating li:first-child .rt-bar i { background: var(--rust); }
+.rt-n { font-weight: 500; }
+.rt-bar { height: 12px; background: #e9e1d3; border-radius: 999px; overflow: hidden; }
+.rt-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.rt-v { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .rating li { grid-template-columns: 1fr 44px; } .rt-bar { grid-column: 1 / -1; grid-row: 2; } }

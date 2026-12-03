@@ -1057,3 +1057,15 @@ body { line-height: 1.6; }
 .about-hero .photo::after { width: 90px; bottom: 30px; right: -30px; transform: rotate(-38deg); background-color: rgba(170,180,140,.72); }
 .about-hero .photo::before { display: block !important; inset: auto; border-radius: 0; }
 .about-hero .photo::before { top: -14px; left: calc(50% - 59px); }
+
+/* ===== Portrait: topo map scrap + pressed fern (replaces tape) ===== */
+.about-hero .photo::before, .about-hero .photo::after { display: none !important; }
+.about-hero .photo { isolation: isolate; }
+.about-hero .photo img.topo { position: absolute; z-index: -1; width: 78%; height: auto; top: -34px; left: -46px; transform: rotate(-9deg);
+  box-shadow: 0 1px 2px rgba(36,37,29,.1), 0 10px 22px rgba(36,37,29,.12);
+  clip-path: polygon(0 3%, 7% 0, 15% 2%, 24% 0, 36% 3%, 48% 0, 60% 2%, 72% 0, 84% 3%, 100% 1%, 98% 14%, 100% 30%, 97% 46%, 100% 60%, 98% 78%, 100% 100%, 0 100%, 2% 84%, 0 66%, 3% 48%, 0 30%, 2% 14%); }
+.about-hero .photo img.fern { position: absolute; z-index: 4; width: 120px; height: auto; right: -40px; bottom: 18px; transform: rotate(8deg); filter: drop-shadow(0 1px 1px rgba(36,37,29,.25)); pointer-events: none; }
+.about-hero .photo > img:not(.topo):not(.fern) { position: relative; z-index: 1; }
+@media (max-width: 860px) { .about-hero .photo img.topo { left: -20px; } .about-hero .photo img.fern { right: -18px; width: 96px; } }
+.about-hero { overflow-x: clip; }
+@media (max-width: 860px) { .about-hero .photo img.fern { right: -10px; bottom: 76px; width: 88px; } }

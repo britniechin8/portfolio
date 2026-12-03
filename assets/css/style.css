@@ -953,3 +953,24 @@ a.card:hover .cov-ill .ill { transform: translateY(-4px) rotate(-1deg); }
 .ww.three .ww-col:nth-child(2) li::before { content: "~"; color: #5a1f18; }
 .ww.three .ww-col:nth-child(3) li::before { content: "\2715"; }
 .ww.three .ww-col:nth-child(2) li::before { content: "\2013"; font-size: .9rem; color: #fff; background: #c98276; }
+
+/* ===== Accessibility & readability pass ===== */
+/* Small labels: never below ~13px */
+.finding .k, .finding .rk, .gl-k, .facts-row .q, .wf-pain span, .ww.three .ww-k, .rc-p, .facts dt, .eyebrow, .cov-ill .lab { font-size: max(.8rem, 13px) !important; }
+/* Cover labels at full contrast */
+.cov-ill .lab { color: #f6f1e7; }
+.cov-ill.light .lab { color: #4a1520; }
+/* Contact eyebrow on dark olive */
+.contact .eyebrow, .contact .eyebrow .n { color: #ead8cf !important; }
+/* Visible focus ring on dark panels and covers */
+.contact :focus-visible, .marquee :focus-visible, .partner-quote :focus-visible { outline-color: #f1c9c1; }
+a.card:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+/* Photo captions: readable whenever they show */
+.gallery figcaption { font-size: .8rem; background: rgba(22,23,15,.72); }
+.gallery figure:focus-within figcaption, .gallery figure:hover figcaption { opacity: 1; transform: none; }
+/* Comfortable reading */
+body { line-height: 1.6; }
+.two .body p, .approach p, .finding .rec p, .impact p, .rf-col li { max-width: 68ch; }
+.finding .rec p, .impact p { font-size: max(.95rem, 15px); line-height: 1.55; }
+/* Links inside body copy are underlined so they don't rely on color */
+.body a, .bio a, .note a { text-decoration: underline; text-underline-offset: 3px; }

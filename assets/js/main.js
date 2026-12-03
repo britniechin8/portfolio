@@ -88,3 +88,14 @@ document.documentElement.classList.add("js");
   // Footer year
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 })();
+
+// Click the written email to copy it; label confirms briefly, then returns.
+document.querySelectorAll("[data-copy]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const text = btn.dataset.copy;
+    try { await navigator.clipboard.writeText(text); } catch (e) { return; }
+    btn.textContent = "Copied to clipboard";
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => (btn.textContent = text), 1600);
+  });
+});

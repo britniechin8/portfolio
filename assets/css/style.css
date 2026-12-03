@@ -1137,3 +1137,12 @@ html { scroll-behavior: smooth; }
 
 /* Returning from a case study lands on that project, clear of the sticky menu */
 .projects > .card.row[id], #more-work { scroll-margin-top: 110px; }
+
+/* Case study: walkthrough invitation (Amazon) */
+.cs-cta { background: #fbf8f2; border: 1px solid var(--line); border-radius: 14px; padding: clamp(26px, 4vw, 44px); }
+.cs-cta .eyebrow { margin: 0 0 10px; }
+.cs-cta-t { font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.45; letter-spacing: -.01em; color: var(--ink); max-width: 38em; margin: 0 0 22px; }
+.cs-cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: var(--rust); color: #fbf8f2; font-weight: 600; text-decoration: none; transition: transform .2s var(--ease), background .2s; }
+.cs-cta-btn:hover { background: #5f1b28; transform: translateY(-2px); }
+.cs-cta-btn span { transition: transform .3s var(--ease); }
+.cs-cta-btn:hover span { transform: translateX(4px); }

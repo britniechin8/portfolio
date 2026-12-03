@@ -159,13 +159,13 @@ def page(c, nxt):
                  "</div>\n    </div>\n  </section>")
 
     cards = []
-    for f in c["flips"]:
+    for f in (c.get("flips") or []):
         label = f.get("back_label", "What it means")
         cards.append(f'''        <div class="finding">
           <span class="k">{f["k"]}</span><span class="stat">{f["stat"]}</span><p class="h">{f["h"]}</p>
           <div class="rec"><span class="rk">{label}</span><p>{f["back"]}</p></div>
         </div>''')
-    o.append(f'''
+    if cards: o.append(f'''
   <section style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
@@ -256,6 +256,18 @@ def page(c, nxt):
     </div>
   </section>''')
 
+    if c.get("cta"):
+        o.append(f'''
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cs-cta">
+        <p class="eyebrow">Full walkthrough</p>
+        <p class="cs-cta-t">{c["cta"]}</p>
+        <a class="cs-cta-btn" href="mailto:britniechin@gmail.com?subject=Portfolio%20walkthrough">Email me to schedule <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>''')
+
     o.append(f'''
   <section style="padding-top:0">
     <div class="wrap next-cs">
@@ -272,6 +284,7 @@ def page(c, nxt):
 
 
 AMZ = "Amazon"
+CTA = "This is a high-level overview, out of respect for Amazon\u2019s confidentiality. Please reach out via email to schedule time for a full walkthrough of the exciting work I\u2019ve had the opportunity to explore in my time at Amazon!"
 REVIEW = "This is a high-level overview. I'm happy to walk through the details, decisions, and tradeoffs in a portfolio review."
 CASES = [
     dict(
@@ -298,181 +311,66 @@ CASES = [
     ),
     dict(
         slug="driver-onboarding", short="Driver onboarding", tint="--tint-sage",
-        tags=["Interviews", "Two rounds", "Survey + system data"],
+        tags=["Interviews", "Two rounds", "Existing data"],
         h1="Rethinking driver onboarding",
-        summary="The team planned to redesign the onboarding screens for new truck drivers. I found the screens already worked. Drivers were getting lost before and after them, so I recommended changing where the team invests.",
-        glance=[("The problem", "Carriers were losing new drivers during onboarding. Design and Product planned a screen redesign to fix it."),
-                ("What I did", "Two rounds of interviews with 9 carriers and fleet owners, built on existing survey and system data."),
-                ("The outcome", "Recommended shifting the investment from a redesign to communication, visibility, and support across the whole journey, with quick wins first.")],
-        facts=[("Company", AMZ), ("My role", "UX Researcher, partnered with Design and Product"), ("Timeline", "Aug – Sep 2026"), ("Participants", "9 carriers and fleet owners, in rounds of 5 and 4")],
-        question="Where in the journey from hire to first load are drivers actually being lost, and why?",
+        summary="Research into how carriers get new drivers set up, and where the experience needs the most help, before the team invested in a redesign.",
+        facts=[("Company", AMZ), ("My role", "UX Researcher, partnered with Design and Product"), ("Timeline", "2026"), ("Methods", "Interviews in two rounds, plus existing survey and system data")],
+        question="Before redesigning, where in the onboarding journey do carriers and drivers actually need help?",
         did="",
         approach=[
-            ("Started with what we already knew", "The team believed drivers were struggling with the onboarding flow. Before any interviews, I pulled together an existing in-app survey, system data, and earlier research. Most drivers were finishing the flow without trouble, which changed the question: if not the screens, then where?"),
-            ("Round 1: mapped the whole journey", "Thirty-minute interviews with 5 carriers and fleet owners about everything it takes to get a driver road-ready, from hire to first load, not just the screens."),
-            ("Kept round 2 focused", "Stakeholders wanted to add nine-plus topics to round 2. I wrote a scoping rationale showing existing data already answered most of them, and we agreed to go deep on the journey instead of shallow on everything."),
-            ("Round 2: tried to prove round 1 wrong", "I recruited 4 new carriers to pressure-test round 1 rather than confirm it. They backed up the core themes and overturned one finding."),
-            ("Worked around a constraint", "Legal risk meant I couldn't interview drivers directly, so I captured their pain points through the carriers who onboard them and flagged that gap."),
-            ("Turned it into a roadmap", "I combined both rounds into one set of recommendations, each ranked by priority and effort and tied to the part of the product it affects. I've been walking Design and Product through it as they plan next steps."),
+            ("Started from what the team knew", "I reviewed existing data first, so the interviews could focus on what the numbers couldn\u2019t explain."),
+            ("Looked at the whole journey", "I talked with carriers about everything it takes to get a driver ready, not just the screens the team planned to change."),
+            ("Designed round 2 to challenge round 1", "A second round with new participants tested the early themes instead of simply confirming them."),
+            ("Turned findings into a plan", "I shared prioritized recommendations with Design and Product as they planned next steps."),
         ],
-        stats=None,
-        found_title="Key findings",
-        flips=[
-            dict(k="Upstream", stat="Before", h="Drivers stalled before they ever reached the flow", back="Employment-history checks that weren't built for a phone, plus slow background checks, took up most of the time."),
-            dict(k="The wait", stat="After", h="The silent wait after verification drove drivers away", back="No timelines or status updates. Some verified drivers still couldn't be assigned work, so they took other jobs."),
-            dict(k="Visibility", stat="Blind spot", h="Carriers own onboarding but can't see where it's stuck", back="Status labels were vague, and some implied the driver was at fault for delays in the system."),
-            dict(k="Support", stat="Uneven", h="Getting help depended on who you knew", back="Carriers with a direct contact got fast answers. Everyone else filed a case and waited, so smaller carriers were hit hardest."),
-            dict(k="The flow", stat="Working", h="The onboarding screens were already doing their job", back="Carriers called them fast and manageable, and the survey and system data agreed."),
-            dict(k="Round 2", stat="Revised", h="One round 1 finding didn't hold up", back_label="What I did", back="Photo capture looked like a blocker in round 1. Round 2 showed it wasn't, so I lowered its priority instead of carrying it forward."),
-        ],
-        recs=("Before investing in a screen redesign, treat this as a communication, visibility, and support problem across the whole journey.", [
-            ("A real-time status tracker so carriers see what's complete, pending, or blocked", "Priority 1"),
-            ("Status language that doesn't blame drivers for system delays", "Priority 1 · Quick win"),
-            ("Let carriers view or resend the onboarding code", "Priority 1 · Quick win"),
-            ("Proactive timeline and milestone updates during the wait", "Priority 1"),
-            ("In-product support for carriers without a direct contact", "Priority 1"),
-            ("Guidance on how long the background checks take", "Priority 2 · Quick win"),
-        ]),
-        impact=[("Reframed the decision", "Before design and engineering time went into a redesign, the research showed it would polish the part that already works. The conversation moved to communication, visibility, and support."),
-                ("Found the real bottleneck", "Showed most of the time was lost before and after the flow, giving partner teams something concrete to act on."),
-                ("Gave the team quick wins", "Low-effort fixes, like clearer status language and resending the code, could ship ahead of the bigger work.")],
-        impact_title="Impact so far",
-        impact_note="This work wrapped recently, and Design and Product are using it to plan what comes next.",
-        reflect=[
-            ("Limitations", ["No drivers in the study. Everything about drivers came through carriers, so it still needs validating with drivers.",
-                             "Nine participants is enough to find recurring themes, not to say how common they are. I treat the findings as directional."]),
-            ("What I learned", ["Start with the data you already have, so interviews go deep on what only conversations can answer.",
-                                "Design round 2 to challenge round 1. Overturning a finding is the point.",
-                                "\u201cWorks\u201d and \u201cfeels broken\u201d can both be true. High completion with high frustration usually points to communication, not usability."]),
-            ("What's next", ["Validate the findings directly with drivers.",
-                             "Look at how other carrier platforms show onboarding progress.",
-                             "Test whether a single onboarding view shortens the time to a driver's first load."]),
-        ],
+        stats=None, flips=[], found_title="",
+        impact_title="What I contributed",
+        impact=[("Challenged an assumption early", "Helped the team check whether a redesign was the right investment before committing to it."),
+                ("Kept the research focused", "Scoped the study so new interviews went deep instead of re-asking answered questions."),
+                ("Gave the team a clear path forward", "Delivered prioritized, actionable recommendations.")],
+        cta=CTA,
     ),
     dict(
         slug="exclusive-offers", short="Exclusive offers", tint="--tint-google",
-        tags=["Concept test", "Usability", "US & EU"],
+        tags=["Concept test", "Usability", "US & Europe"],
         h1="Exclusive offers for carriers",
-        summary="Amazon was building private, performance-based contract offers to replace open auctions for some carriers. I ran two phases of research before the requirements were locked. It changed how the team measures success, narrowed the design, and set the layout that shipped.",
-        glance=[("The problem", "Carriers saw contract auctions as an adversarial game. Product needed carrier evidence on a private-offer model before locking the requirements."),
-                ("What I did", "Concept sessions with 8 carrier decision-makers across the US, UK, and France, then a usability study on the prototype with 5 EU carriers."),
-                ("The outcome", "The team changed how it measures success, committed to one negotiation model, shipped the layout carriers chose, and now tracks three adoption risks I surfaced.")],
-        facts=[("Company", AMZ), ("My role", "UX Researcher, partnered with Product and Design"), ("Timeline", "Aug – Sep 2026"), ("Participants", "13 carriers across the US, UK, and France, in phases of 8 and 5")],
-        question="Do carriers want private offers instead of auctions, and can they act on one without getting stuck?",
+        summary="Research that helped shape a new way for carriers to receive and respond to contract offers, from early concept through usability testing.",
+        facts=[("Company", AMZ), ("My role", "UX Researcher, partnered with Product and Design"), ("Timeline", "2026"), ("Methods", "Concept testing, then usability testing, in the US and Europe")],
+        question="Does this new offer experience meet carriers\u2019 needs, and can they use it with confidence?",
         did="",
         approach=[
-            ("Split \u201cshould we\u201d from \u201ccan they\u201d", "I scoped phase 1 strictly as concept validation, not a usability test or a demand estimate, and saved interaction details for phase 2. That let each phase answer its own questions well."),
-            ("Phase 1: concept validation", "Moderated sessions with 8 owners, dispatchers, and fleet managers. Four questions: do they want it, how should negotiation work, where should it live, and when is it OK for a contract to shrink?"),
-            ("Recruited for range", "Active carriers who had bid in an auction or held a contract, mixed across the US and Europe and from small to large fleets, plus a few who had already received offers directly."),
-            ("Phase 2: usability on the real design", "45-minute remote sessions with 5 EU carriers on a prototype, covering finding, accepting, declining, and negotiating an offer."),
-            ("Asked why, not just whether", "Every carrier wanted the feature, so I pushed on the reason. It was fairness and speed, not a better rate, and that changed what success should mean."),
-            ("Routed each finding to its owner", "Design fixes were ranked by severity. Risks outside the interface went to the teams that own them: operations, procurement, and support."),
+            ("Separated \u201cshould we\u201d from \u201ccan they\u201d", "The first phase tested the concept; the second tested the design. Each phase could answer its own questions well."),
+            ("Recruited for range", "Carriers of different sizes and regions, so the findings held across very different businesses."),
+            ("Asked why, not just whether", "Understanding why carriers wanted the feature mattered as much as whether they did."),
+            ("Routed findings to the right owners", "Design issues went to the design team, and broader considerations went to the partner teams that own them."),
         ],
-        stats=None,
-        found_title="Key findings",
-        flips=[
-            dict(k="The why", stat="Not the rate", h="Carriers wanted out of the bidding game, not a better price", back_label="What changed", back="The team now measures success by time to decision and resolution rate, not rate gains."),
-            dict(k="Negotiation", stat="One model", h="Comparing a chatbot and a side sheet settled how negotiation should work", back_label="What changed", back="The team committed to one model instead of evaluating both. Carriers also needed a clear signal when a rate is final: a fast, firm \u201cno\u201d is a good outcome."),
-            dict(k="Placement", stat="5 of 5", h="Every EU carrier preferred a separate page for offers", back_label="What changed", back="Confirmed across both phases, and it decided the layout that shipped."),
-            dict(k="Usability", stat="Caught early", h="Negotiation could strand carriers with no way to finish", back="Controls disappeared in some states, and accepting had no confirmation step. Both were flagged before build."),
-            dict(k="Contract changes", stat="Conditions", h="Carriers accept shrinking contracts with notice and a say", back="Advance warning, an email, and the option to accept or decline. Silence was the bigger complaint."),
-            dict(k="Below the UI", stat="Trust", h="The biggest adoption risks weren't on the screen", back_label="What changed", back="Score trust, load reliability, and load-board expectations are now tracked as launch-readiness factors."),
-        ],
-        recs=("The design is working. Fix a few blocking issues before build, and treat adoption as a trust problem that partner teams own.", [
-            ("A clear final-offer state in negotiation", "High"),
-            ("Accept, decline, and counter available in every negotiation state", "High"),
-            ("A path to a person when a negotiation deadlocks", "High"),
-            ("A confirmation step with a summary before any binding action", "High"),
-            ("Offers on their own page within auctions", "Shipped"),
-            ("Shift times, daily loads, and locations on every offer card", "Medium"),
-            ("Launch with an email and a walkthrough, not just a banner", "Launch"),
-            ("Audit score fairness, load reliability, and contract support", "Partner teams"),
-        ]),
-        impact=[("Changed how success is measured", "The team moved from rate gains to time to decision and resolution rate."),
-                ("Narrowed the design scope", "Evidence to commit to one negotiation model instead of building and evaluating both."),
-                ("Decided the shipped layout", "Carriers' unanimous preference for a separate offers page set the layout that shipped."),
-                ("Put trust risks on the launch list", "Three risks I surfaced are tracked as launch-readiness factors, and blocking negotiation bugs were caught before build.")],
-        quote=("Her research reframed the feature\u2019s value proposition: carriers prefer exclusive offers not for better rates, but to escape bid-gaming.", "Product Designer, Amazon \u00b7 my design partner on this project"),
-        reflect=[
-            ("Limitations", ["13 carriers give a strong directional signal, not statistical confidence. Counts are how many people said something, not rates.",
-                             "Concept and prototype only. Neither measures real-world adoption or technical feasibility.",
-                             "The negotiation preference was close and shifted as sessions were added, so the chosen model still needs testing with a clear final-offer signal."]),
-            ("What I learned", ["Ask why people want something. The answer changed the messaging and the success metrics.",
-                                "Separating \u201cshould we\u201d from \u201ccan they\u201d let each phase do its job.",
-                                "A good interface can't fix a trust problem. Saying so early gave partners time to act."]),
-            ("What's next", ["A quick test of the final-offer signal with 3 to 5 carriers.",
-                             "Define a minimum human-escalation path with support.",
-                             "A survey on contract-change notice and score concerns, then post-launch metrics like time to decision and decline reasons."]),
-        ],
+        stats=None, flips=[], found_title="",
+        impact_title="What I contributed",
+        impact=[("Clarified what carriers value", "Helped the team understand what success should mean to the people using the feature."),
+                ("Focused the design", "Gave the team evidence to make key design decisions with confidence."),
+                ("Looked beyond the interface", "Flagged considerations outside the screen that matter for adoption.")],
+        cta=CTA,
     ),
     dict(
         slug="ai-dispatch", short="AI dispatch assistant", tint="--tint-compassion",
-        tags=["Generative interviews", "Human-AI trust", "AI product strategy"],
-        h1="Defining where AI should act for carriers",
-        summary="The team was exploring an AI assistant that could act for small carriers in dispatch and operations. Before defining a first version, I set out to learn what carriers want it to do, what it should only suggest, and what it should never touch.",
-        glance=[("The problem", "An assistant that books the wrong load or mishandles a dispute could hurt a carrier's score and business. The team needed to know where carriers would trust AI to act."),
-                ("What I did", "Designed and ran generative interviews with 6 carriers, walking through real workflows to map where they'd hand off control."),
-                ("The outcome", "A map of what carriers will delegate, allow within limits, or never hand over, plus four first-version use cases and seven design principles.")],
-        facts=[("Company", AMZ), ("My role", "UX Researcher: study plan, moderation, synthesis"), ("Timeline", "Mar 2026"), ("Participants", "6 carriers, first round of an ongoing study")],
-        question="Where would carriers let an AI assistant act for them, and what would it take to earn that trust?",
+        tags=["Generative interviews", "Human-AI trust", "Early stage"],
+        h1="Exploring AI for carrier dispatch",
+        summary="Early generative research on how carriers might work with an AI assistant, and what it would take for them to trust one.",
+        facts=[("Company", AMZ), ("My role", "UX Researcher: study plan, moderation, synthesis"), ("Timeline", "2026"), ("Methods", "Generative interviews with workflow walkthroughs and card sorting")],
+        question="Where could AI genuinely help carriers, and what would it take to earn their trust?",
         did="",
         approach=[
-            ("Built the guide around the team's decisions", "Five objectives, from hidden inefficiencies to what \u201cagentic\u201d means for a small carrier, mapped to a three-part, 30-minute interview."),
-            ("Made trust concrete", "Instead of asking whether carriers would \u201cuse AI,\u201d I walked them through booking, dispatch, and disputes and asked where they'd hand off control. That produced a map, not general sentiment."),
-            ("Prioritized with capability cards", "Carriers sorted five capabilities into what they'd use daily, never, and first, which pointed to the strongest first-version candidates."),
-            ("Looked at what they'd already built", "I asked about AI tools carriers already use alongside the platform, to see what they were solving on their own."),
-            ("Weighed burden against willingness", "Each use case was judged on how much time it costs carriers today and how willing they were to hand it off."),
-            ("Turned trust into requirements", "What carriers needed in order to trust the assistant became design principles the team could build against."),
+            ("Built the study around the team\u2019s decisions", "Every part of the interview guide mapped to a question the team needed answered."),
+            ("Made trust concrete", "Instead of asking how people feel about AI, I walked through real tasks and asked where they would hand off control."),
+            ("Prioritized with card sorting", "Participants ranked potential capabilities, pointing to the strongest early opportunities."),
+            ("Turned trust into guidance", "What participants needed in order to trust an assistant became guidance the team could design around."),
         ],
-        why_eyebrow="The trust map", why_title="Trust depended on the task",
-        why_note="Carriers were comfortable with AI that informs and alerts, and far more cautious about AI that decides.",
-        why_whether=[
-            ("Clear yes", "Let AI handle it", ["Disputes, emails, and issue reports", "Around-the-clock help with route and driver problems", "Proactive alerts on loads, weather, and schedule changes"]),
-            ("Conditional", "Only within my limits", ["Booking loads, with strict criteria and rates the carrier sets", "Contracts more readily than one-off loads, since they have fewer variables"]),
-            ("Hard no", "Never on its own", ["Government compliance portals", "Anything that touches their money"]),
-        ],
-        stats=None,
-        found_title="Key findings",
-        flips=[
-            dict(k="Biggest burden", stat="Hours a day", h="Watching the load board is the biggest drain", back="With no alerts, carriers watch constantly, and some book loads while driving."),
-            dict(k="Second burden", stat="Disputes", h="Every dispute means slow, tedious research", back="Carriers called it the most nagging part of the job and were eager to hand it off."),
-            dict(k="Live problems", stat="Alone", h="Carriers are on their own when something goes wrong mid-load", back="Support is slow, especially at night. They want help checking conditions and recovering fast."),
-            dict(k="Accountability", stat="Consequences", h="The fear wasn't AI making a mistake. It was paying for it.", back="Every action has to be reported right away, explained, reversible, and kept from hurting their score."),
-            dict(k="Competitive edge", stat="Their tool", h="Some carriers don't want AI to level the field", back="They've built an edge finding good loads. The assistant has to amplify their expertise, not replace it."),
-            dict(k="Communication", stat="Proactive", h="Carriers want gaps caught before they escalate", back="Breakdowns between drivers, facilities, and operations cause delays an assistant could flag early."),
-        ],
-        recs=("Start by informing, then earn the right to act. Four use cases stood out for a first version.", [
-            ("Load alerts, with booking only inside carrier-set limits", "Alert first"),
-            ("A dispute assistant that drafts and follows up on cases", "High autonomy"),
-            ("A guide that walks new drivers through setup and training", "High autonomy"),
-            ("A compliance tracker that flags deadlines before they cause suspensions", "Alert only"),
-        ]),
-        principles=[
-            ("Inform before acting", "Lead with monitoring and alerts. Earn the right to act."),
-            ("Carrier-set limits", "Carriers set the criteria and rates. The AI never books outside them."),
-            ("No silent actions", "Report every action right away, saying what was done and why."),
-            ("Always reversible", "Every action can be reviewed, changed, or undone."),
-            ("Protect the score", "The AI's mistakes must never hurt the carrier's performance score."),
-            ("Respect the hard lines", "Compliance systems and money stay off-limits to autonomous action."),
-            ("Their tool, their edge", "Amplify the carrier's expertise instead of replacing it."),
-        ],
-        impact_title="What it gave the team",
-        impact_note="This is an ongoing study. These results come from its first round.",
-        impact=[("Mapped automation boundaries", "A concrete map of what carriers will delegate, accept with limits, or never hand over, instead of general sentiment about AI."),
-                ("Prioritized first-version use cases", "Four high-value use cases, each tied to how much time it costs carriers today."),
-                ("Turned trust into requirements", "Immediate notice, reversibility, and score protection became product requirements, not afterthoughts."),
-                ("Found a hidden adoption barrier", "The competitive-edge concern, which a feature survey would likely have missed.")],
-        reflect=[
-            ("Limitations", ["Six interviews from the first round of an ongoing study. The findings are directional, and the plan targets 15 to 20 carriers.",
-                             "The sample needs more range in fleet size, region, and experience.",
-                             "Carriers reacted to descriptions, not a working assistant. Stated trust and real delegation can differ."]),
-            ("What I learned", ["Make abstract trust concrete. \u201cWould you let it book this load?\u201d gets clearer answers than \u201cHow do you feel about AI?\u201d",
-                                "The fear is the consequence, not the error. That changes what the product has to get right.",
-                                "Design for earned autonomy. An assistant that starts by alerting can build a track record and earn more."]),
-            ("What's next", ["Expand to 15 to 20 carriers across fleet sizes, regions, and experience.",
-                             "Define the booking criteria and error-recovery requirements carriers need before trusting AI to book.",
-                             "Concept-test the top use cases and prototype proactive alerts."]),
-        ],
+        stats=None, flips=[], found_title="",
+        impact_title="What I contributed",
+        impact=[("Mapped where AI could help", "A clear picture of where carriers welcome help, and where they want to stay in control."),
+                ("Prioritized early opportunities", "Helped the team focus on where an assistant would matter most."),
+                ("Shaped how trust gets designed in", "Gave the team guidance on earning trust, not just adding features.")],
+        cta=CTA,
     ),
     dict(
         slug="why-give", short="Why people give", tint="--tint-compassion",

@@ -1084,3 +1084,6 @@ body { line-height: 1.6; }
   clip-path: polygon(0 3%, 7% 0, 15% 2%, 24% 0, 36% 3%, 48% 0, 60% 2%, 72% 0, 84% 3%, 100% 1%, 98% 14%, 100% 30%, 97% 46%, 100% 60%, 98% 78%, 100% 100%, 0 100%, 2% 84%, 0 66%, 3% 48%, 0 30%, 2% 14%); }
 @media (max-width: 860px) { .photo-stack { max-width: 360px; } .photo-stack img.topo { right: -12px; bottom: -30px; } }
 @media (min-width: 861px) { .about-hero .photo img.flower { width: 118px; left: -46px; bottom: 30px; } }
+/* realism: flower looks pressed onto the paper; topo has soft paper shadow */
+.about-hero .photo img.flower { filter: drop-shadow(0 .5px .5px rgba(36,37,29,.35)) drop-shadow(0 2px 3px rgba(36,37,29,.12)) saturate(.9); }
+.photo-stack img.topo { box-shadow: 0 1px 1px rgba(36,37,29,.12), 0 6px 14px rgba(36,37,29,.14); }

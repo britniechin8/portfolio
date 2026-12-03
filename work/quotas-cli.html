@@ -43,63 +43,54 @@
   </div>
 
   <section>
-    <div class="wrap two reveal-up">
+    <div class="wrap two">
       <h2>The question</h2>
       <p class="question">Can developers find the right command, read their quota, request an increase, and recover from an error without getting stuck?</p>
     </div>
   </section>
 
   <section style="padding-top:0">
-    <div class="wrap two reveal-up">
+    <div class="wrap two">
       <h2>What I did</h2>
       <div class="body"><p>Five developers used the <strong>alpha build</strong> of the CLI to complete three common tasks while thinking aloud:</p><ul><li><strong>Triage a quota:</strong> find the limit and request an increase.</li><li><strong>Manage a quota:</strong> check on the status of that request.</li><li><strong>Handle an error:</strong> read an error message and fix the problem.</li></ul></div>
     </div>
   </section>
 
   <section style="padding-top:0">
-    <div class="wrap reveal-up">
+    <div class="wrap">
       <div class="section-head">
         <div><p class="eyebrow">What I found</p><h2>Four things that got in the way</h2></div>
-        <p class="muted">Tap a card to flip it.</p>
       </div>
-      <div class="flips four">
-        <button class="flip" aria-pressed="false">
-          <span class="inner">
-            <span class="face front"><span class="k">Learning curve</span><span class="stat">Trial and error</span><span class="h">People guessed commands from word associations, and the names didn't match their mental model</span><span class="turn">Tap to flip ↻</span></span>
-            <span class="face back-face"><span class="k">Recommendation</span><span class="p">Name command groups so the right one is obvious from the words alone.</span></span>
-          </span>
-        </button>
-        <button class="flip" aria-pressed="false">
-          <span class="inner">
-            <span class="face front"><span class="k">Words and meanings</span><span class="stat">“Preferred?”</span><span class="h">Terms like value, preferred, and granted confused people and sent them down the wrong path</span><span class="turn">Tap to flip ↻</span></span>
-            <span class="face back-face"><span class="k">Recommendation</span><span class="p">Use plain definitions, avoid confusing terms, and explain how quotas and preferences relate.</span></span>
-          </span>
-        </button>
-        <button class="flip" aria-pressed="false">
-          <span class="inner">
-            <span class="face front"><span class="k">Quick workflow</span><span class="stat">Skim, try, move on</span><span class="h">Developers skim help and error messages to find the fix fast</span><span class="turn">Tap to flip ↻</span></span>
-            <span class="face back-face"><span class="k">Recommendation</span><span class="p">Keep help content short and scannable, and make every error message actionable.</span></span>
-          </span>
-        </button>
-        <button class="flip" aria-pressed="false">
-          <span class="inner">
-            <span class="face front"><span class="k">Help is crucial</span><span class="stat">--help</span><span class="h">Everyone leaned on --help for every task, and wished it stayed visible</span><span class="turn">Tap to flip ↻</span></span>
-            <span class="face back-face"><span class="k">Recommendation</span><span class="p">Add copy-and-paste examples for each command group so people can act right away.</span></span>
-          </span>
-        </button>
+      <div class="findings four">
+        <div class="finding">
+          <span class="k">Learning curve</span><span class="stat">Trial and error</span><p class="h">People guessed commands from word associations, and the names didn't match their mental model</p>
+          <div class="rec"><span class="rk">Recommendation</span><p>Name command groups so the right one is obvious from the words alone.</p></div>
+        </div>
+        <div class="finding">
+          <span class="k">Words and meanings</span><span class="stat">“Preferred?”</span><p class="h">Terms like value, preferred, and granted confused people and sent them down the wrong path</p>
+          <div class="rec"><span class="rk">Recommendation</span><p>Use plain definitions, avoid confusing terms, and explain how quotas and preferences relate.</p></div>
+        </div>
+        <div class="finding">
+          <span class="k">Quick workflow</span><span class="stat">Skim, try, move on</span><p class="h">Developers skim help and error messages to find the fix fast</p>
+          <div class="rec"><span class="rk">Recommendation</span><p>Keep help content short and scannable, and make every error message actionable.</p></div>
+        </div>
+        <div class="finding">
+          <span class="k">Help is crucial</span><span class="stat">--help</span><p class="h">Everyone leaned on --help for every task, and wished it stayed visible</p>
+          <div class="rec"><span class="rk">Recommendation</span><p>Add copy-and-paste examples for each command group so people can act right away.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section style="padding-top:0">
-    <div class="wrap reveal-up">
+    <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">Impact</p><h2>What changed</h2></div></div>
       <div class="impact"><div><h3>Changes before launch</h3><p>Recommendations for command naming, terminology, help content, and error messages, ahead of general availability.</p></div><div><h3>A lively readout</h3><p>The share-out sparked a lot of discussion, and one teammate's reaction was: “Wow, wish we learned this sooner.”</p></div><div><h3>A first study at Google</h3><p>My first UX research study at Google, and it set up the CLI and terminology work that followed.</p></div></div>
     </div>
   </section>
 
   <section style="padding-top:0">
-    <div class="wrap two reveal-up">
+    <div class="wrap two">
       <h2>Looking back</h2>
       <div class="body"><p class="note">Five sessions is a small sample, but for a command-line tool even one wrong command name stops people cold. Testing the alpha build meant the team could fix the words before they were locked in.</p></div>
     </div>

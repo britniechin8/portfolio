@@ -38,70 +38,61 @@
   </div>
 
   <section>
-    <div class="wrap two reveal-up">
+    <div class="wrap two">
       <h2>The question</h2>
       <p class="question">How do customers handle planned maintenance today, and what would make a notice easy to act on?</p>
     </div>
   </section>
 
   <section style="padding-top:0">
-    <div class="wrap two reveal-up">
+    <div class="wrap two">
       <h2>What I did</h2>
       <div class="body"><p>I interviewed people across the roles that deal with maintenance: <strong>cloud architects, IT and platform admins, SREs, DevOps, and security specialists</strong>. Together we mapped how a notice moves through their company, from the moment it arrives to the team that finally acts on it.</p><p>Outages, incidents, and maintenance controls were out of scope, and flagged for future research.</p></div>
     </div>
   </section>
 
   <section style="padding-top:0">
-    <div class="wrap reveal-up">
+    <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">The workflow</p><h2>A notice's journey through a company</h2></div><p class="muted">Receiving and triaging start with one person, then become a team effort.</p></div>
       <ol class="workflow"><li class="wf-step"><span class="wf-n">01</span><h3>Set up</h3><p class="wf-who">Platform admins, senior ops</p><p class="wf-pain"><span>Pain point</span>Notification rules are a black box. Most people inherit rules someone else set up, or don't know they can.</p></li><li class="wf-step"><span class="wf-n">02</span><h3>Receive</h3><p class="wf-who">Admins, architects, operators</p><p class="wf-pain"><span>Pain point</span>Notices arrive in many places at once: email, Slack, Teams, ticketing tools. Important ones get missed.</p></li><li class="wf-step"><span class="wf-n">03</span><h3>Triage</h3><p class="wf-who">Admins, operators, security</p><p class="wf-pain"><span>Pain point</span>Impact is vague and not personalized, so teams meet just to work out whether it matters.</p></li><li class="wf-step"><span class="wf-n">04</span><h3>Communicate</h3><p class="wf-who">Central ops teams</p><p class="wf-pain"><span>Pain point</span>It isn't always clear which team owns the affected resource, so notices get forwarded around.</p></li><li class="wf-step"><span class="wf-n">05</span><h3>Act</h3><p class="wf-who">App developers, SREs</p><p class="wf-pain"><span>Pain point</span>Teams build failovers or ship updates to keep the business running through the maintenance.</p></li></ol>
     </div>
   </section>
 
   <section style="padding-top:0">
-    <div class="wrap reveal-up">
+    <div class="wrap">
       <div class="section-head">
         <div><p class="eyebrow">What I found</p><h2>Every notice has to answer three questions</h2></div>
-        <p class="muted">Tap a card to flip it.</p>
       </div>
-      <div class="flips four">
-        <button class="flip" aria-pressed="false">
-          <span class="inner">
-            <span class="face front"><span class="k">Question 1</span><span class="stat">Relevance</span><span class="h">Does this maintenance affect our business at all?</span><span class="turn">Tap to flip ↻</span></span>
-            <span class="face back-face"><span class="k">Recommendation</span><span class="p">Lead with whether it touches the customer's own resources, so people can skip what doesn't apply.</span></span>
-          </span>
-        </button>
-        <button class="flip" aria-pressed="false">
-          <span class="inner">
-            <span class="face front"><span class="k">Question 2</span><span class="stat">Severity</span><span class="h">What's being disrupted, how badly, and for how long?</span><span class="turn">Tap to flip ↻</span></span>
-            <span class="face back-face"><span class="k">Recommendation</span><span class="p">Show severity and expected disruption up front, so teams can route it to the right tier.</span></span>
-          </span>
-        </button>
-        <button class="flip" aria-pressed="false">
-          <span class="inner">
-            <span class="face front"><span class="k">Question 3</span><span class="stat">Action</span><span class="h">What does Google Cloud recommend we do?</span><span class="turn">Tap to flip ↻</span></span>
-            <span class="face back-face"><span class="k">Recommendation</span><span class="p">End every notice with a clear next step, not just an announcement.</span></span>
-          </span>
-        </button>
-        <button class="flip" aria-pressed="false">
-          <span class="inner">
-            <span class="face front"><span class="k">Across the workflow</span><span class="stat">Everywhere</span><span class="h">Notices scattered across many tools made it easy to miss the critical ones</span><span class="turn">Tap to flip ↻</span></span>
-            <span class="face back-face"><span class="k">Recommendation</span><span class="p">Give customers one reliable place to see and filter maintenance, and make rules easy to set up.</span></span>
-          </span>
-        </button>
+      <div class="findings four">
+        <div class="finding">
+          <span class="k">Question 1</span><span class="stat">Relevance</span><p class="h">Does this maintenance affect our business at all?</p>
+          <div class="rec"><span class="rk">Recommendation</span><p>Lead with whether it touches the customer's own resources, so people can skip what doesn't apply.</p></div>
+        </div>
+        <div class="finding">
+          <span class="k">Question 2</span><span class="stat">Severity</span><p class="h">What's being disrupted, how badly, and for how long?</p>
+          <div class="rec"><span class="rk">Recommendation</span><p>Show severity and expected disruption up front, so teams can route it to the right tier.</p></div>
+        </div>
+        <div class="finding">
+          <span class="k">Question 3</span><span class="stat">Action</span><p class="h">What does Google Cloud recommend we do?</p>
+          <div class="rec"><span class="rk">Recommendation</span><p>End every notice with a clear next step, not just an announcement.</p></div>
+        </div>
+        <div class="finding">
+          <span class="k">Across the workflow</span><span class="stat">Everywhere</span><p class="h">Notices scattered across many tools made it easy to miss the critical ones</p>
+          <div class="rec"><span class="rk">Recommendation</span><p>Give customers one reliable place to see and filter maintenance, and make rules easy to set up.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section style="padding-top:0">
-    <div class="wrap reveal-up">
+    <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">Impact</p><h2>What changed</h2></div></div>
       <div class="impact"><div><h3>Mapped the workflow</h3><p>A shared picture of who handles maintenance, in what order, and with which tools.</p></div><div><h3>Defined what a notice needs</h3><p>Relevance, severity, and action became the bar for notification content.</p></div><div><h3>Set up what's next</h3><p>Flagged rule setup and maintenance controls as the next areas to research.</p></div></div>
     </div>
   </section>
 
   <section style="padding-top:0">
-    <div class="wrap reveal-up">
+    <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">From the work</p><h2>Screens and artifacts</h2></div></div>
       <div class="artifacts"><figure class="artifact"><img src="../assets/img/work/maintenance-workflow.jpg" alt="Workflow map of planned maintenance notifications across set up, receive, triage, communicate, and act, with tools, pain points, and user roles" loading="lazy"><figcaption><span>Fig. 1</span> The workflow map: what happens at each stage, the tools people use, top pain points, and who's involved.</figcaption></figure><figure class="artifact"><img src="../assets/img/work/maintenance-flow.jpg" alt="Flow diagram showing how maintenance notifications move from receipt through triage to the responsible teams" loading="lazy"><figcaption><span>Fig. 2</span> How a notice flows from the people who receive it to the teams responsible for acting on it.</figcaption></figure></div>
     </div>

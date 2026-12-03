@@ -974,3 +974,5 @@ body { line-height: 1.6; }
 .finding .rec p, .impact p { font-size: max(.95rem, 15px); line-height: 1.55; }
 /* Links inside body copy are underlined so they don't rely on color */
 .body a, .bio a, .note a { text-decoration: underline; text-underline-offset: 3px; }
+/* Five facts fit on one row */
+@media (min-width: 761px) { .facts:has(> div:nth-child(5)) { grid-template-columns: 1fr 1.3fr .8fr 1fr 1fr; } }

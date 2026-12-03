@@ -868,3 +868,11 @@ a.card:hover .cov-ill .ill { transform: translateY(-4px) rotate(-1deg); }
 @media (max-width: 600px) {
   .cov-ill .ill, .cs-cover.cov-ill .ill { height: auto !important; width: 66% !important; max-width: 240px; justify-self: center; }
 }
+
+/* Small phones: keep all three nav links on screen */
+@media (max-width: 420px) {
+  .nav .wrap { gap: 8px; }
+  .nav ul { gap: 0; }
+  .nav a.link { padding: 8px 7px !important; letter-spacing: .06em !important; font-size: .82rem !important; }
+}
+@media (max-width: 340px) { .nav a.link { padding: 8px 5px !important; font-size: .76rem !important; } }

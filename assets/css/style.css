@@ -851,3 +851,10 @@ a.card:hover .cov-ill .ill { transform: translateY(-4px) rotate(-1deg); }
 .cs-cover.cov-ill .ill { width: 34%; right: 48px; top: 50%; transform: translateY(-50%); }
 .cs-cover.cov-ill .qq { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 10em; }
 @media (max-width: 600px) { .cov-ill .ill { width: 58%; right: 16px; top: 16px; } .cov-ill .qq { font-size: 1.7rem; } }
+
+/* Mobile: stack the illustrated covers (label → drawing → question) so nothing overlaps */
+@media (max-width: 600px) {
+  .cov-ill, .cs-cover.cov-ill { aspect-ratio: auto !important; height: auto !important; min-height: 0 !important; gap: 14px; padding: 20px 22px 24px !important; align-content: start; }
+  .cov-ill .ill, .cs-cover.cov-ill .ill { position: static !important; transform: none !important; width: 66% !important; max-width: 240px; justify-self: center; margin: 4px 0 2px; }
+  .cov-ill .qq, .cs-cover.cov-ill .qq { font-size: 1.6rem !important; max-width: none; }
+}

@@ -858,3 +858,13 @@ a.card:hover .cov-ill .ill { transform: translateY(-4px) rotate(-1deg); }
   .cov-ill .ill, .cs-cover.cov-ill .ill { position: static !important; transform: none !important; width: 66% !important; max-width: 240px; justify-self: center; margin: 4px 0 2px; }
   .cov-ill .qq, .cs-cover.cov-ill .qq { font-size: 1.6rem !important; max-width: none; }
 }
+
+/* Fluid covers: label / drawing / question each get their own row, so they can't collide at any width */
+.cov-ill, .cs-cover.cov-ill { grid-template-rows: auto minmax(0,1fr) auto; align-content: stretch !important; row-gap: 10px; }
+.cov-ill .ill, .cs-cover.cov-ill .ill { position: static !important; transform: none; grid-row: 2; justify-self: end; align-self: center; width: auto !important; max-width: 62%; height: 100% !important; max-height: 100%; min-height: 0; margin: 0; }
+.cs-cover.cov-ill .ill { max-width: 40%; margin-right: 2%; }
+a.card:hover .cov-ill .ill { transform: translateY(-4px) rotate(-1deg); }
+.cov-ill .qq { grid-row: 3; font-size: clamp(1.5rem, 2.9vw, 2.8rem); }
+@media (max-width: 600px) {
+  .cov-ill .ill, .cs-cover.cov-ill .ill { height: auto !important; width: 66% !important; max-width: 240px; justify-self: center; }
+}

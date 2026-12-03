@@ -921,3 +921,5 @@ a.card:hover .cov-ill .ill { transform: translateY(-4px) rotate(-1deg); }
 .rf-col ul { margin: 0; padding-left: 18px; color: var(--ink-2); line-height: 1.55; }
 .rf-col li + li { margin-top: 10px; }
 @media (max-width: 860px) { .reflect { grid-template-columns: 1fr; } }
+/* Four impact points: 2 x 2 instead of an orphan */
+@media (min-width: 761px) { .impact:has(> div:nth-child(4)) { grid-template-columns: repeat(2, 1fr); column-gap: 48px; } }

@@ -1087,3 +1087,11 @@ body { line-height: 1.6; }
 /* realism: flower looks pressed onto the paper; topo has soft paper shadow */
 .about-hero .photo img.flower { filter: drop-shadow(0 .5px .5px rgba(36,37,29,.35)) drop-shadow(0 2px 3px rgba(36,37,29,.12)) saturate(.9); }
 .photo-stack img.topo { box-shadow: 0 1px 1px rgba(36,37,29,.12), 0 6px 14px rgba(36,37,29,.14); }
+
+/* Alternate media left/right across all featured projects, not per company */
+@media (min-width: 821px) {
+  .projects > .card.row:nth-child(even) { grid-template-columns: 1.15fr 1fr; }
+  .projects > .card.row:nth-child(even) .media { order: 0; }
+  .projects > .card.row.alt { grid-template-columns: 1fr 1.15fr; }
+  .projects > .card.row.alt .media { order: 2; }
+}

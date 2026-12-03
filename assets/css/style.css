@@ -986,3 +986,20 @@ body { line-height: 1.6; }
 .rt-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
 .rt-v { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) { .rating li { grid-template-columns: 1fr 44px; } .rt-bar { grid-column: 1 / -1; grid-row: 2; } }
+
+/* ===== Contact, minimal ===== */
+.contact2 { padding: 40px 0 90px; }
+.contact2 .wrap { border-top: 2px solid var(--ink); padding-top: 26px; }
+.c2-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.c2-top .eyebrow { margin: 0; }
+.c2-status { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 500; color: var(--ink-2); }
+.c2-status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(92,107,58,.18); }
+.c2-title { font-size: clamp(2.6rem, 7vw, 5.6rem); letter-spacing: -.045em; line-height: 1; margin: 34px 0 18px; }
+.c2-email { display: inline-flex; align-items: baseline; gap: 14px; font-size: clamp(1.3rem, 3vw, 2.1rem); font-weight: 600; letter-spacing: -.02em; color: var(--rust); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; padding-bottom: 4px; transition: background-size .35s var(--ease); word-break: break-word; }
+.c2-email span { transition: transform .3s var(--ease); }
+.c2-email:hover { background-size: 0 2px; }
+.c2-email:hover span { transform: translateX(6px); }
+.c2-links { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 36px 0 0; padding: 0; }
+.c2-links a { color: var(--ink); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+.c2-links a:hover { color: var(--rust); border-color: var(--rust); }
+.c2-loc { color: var(--ink-3); }

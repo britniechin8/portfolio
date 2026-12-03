@@ -1,4 +1,4 @@
-"""Rebuild the website copy of the resume (no phone number, no Amazon percentages).
+"""Rebuild the website copy of the resume (no phone number; Amazon work kept high level).
 
 Edit the text below, then run from the repo root:
     pip install reportlab
@@ -121,17 +121,14 @@ st.append(Paragraph(
 st += sec("PROFESSIONAL EXPERIENCE")
 st += head(f"UX Researcher — {co('Amazon')} <font name='Roboto-Regular'>(via Apex Systems)</font>",
            "Jul 2025 – Present | Seattle, WA")
-st.append(Paragraph("Middle Mile transportation products used by carriers, dispatchers, drivers, and dock and yard associates.", blurb))
+st.append(Paragraph("Freight and logistics products used by carriers, dispatchers, drivers, and site associates.", blurb))
 st += [
-    b("Led 12 studies in nine months (about 70 participants, US and EU) across three product areas, running concept tests, "
+    b("Led a broad research program across three product areas in the US and Europe, running concept tests, "
       "usability tests, interviews, and site visits concurrently."),
-    b("Mapped where users want AI and where they draw the line for an AI dispatch assistant: open to proactive alerts and "
-      "dispute help, with hard limits on autonomous booking and compliance portals."),
-    b("Recommended against redesigning a driver onboarding flow after research showed it already worked; a second round confirmed the real drop-off happened before and after it, "
-      "redirecting the team to those communication gaps."),
-    b("Reframed success metrics for an exclusive-offers concept to time-to-decision and resolution rate. Research narrowed "
-      "scope to one negotiation model, and the layout preferred by all 5 participants is the one that shipped."),
-    b("Prioritized recommendations by effort and impact and tracked three adoption risks through launch."),
+    b("Ran early generative research on where an AI assistant could help carriers, and what it would take to earn their trust."),
+    b("Challenged a planned redesign with two rounds of research, redirecting the team toward the parts of the journey that most needed attention."),
+    b("Shaped a new carrier offer experience from concept through usability, helping the team focus the design and define what success means."),
+    b("Delivered prioritized, actionable recommendations in close partnership with Product and Design."),
 ]
 st += head(f"UX Researcher — {co('Compassion International')} <font name='Roboto-Regular'>(via TEKsystems)</font>",
            "Mar 2025 – Jul 2025 | Remote")

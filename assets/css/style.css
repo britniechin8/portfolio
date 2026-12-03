@@ -1069,3 +1069,18 @@ body { line-height: 1.6; }
 @media (max-width: 860px) { .about-hero .photo img.topo { left: -20px; } .about-hero .photo img.fern { right: -18px; width: 96px; } }
 .about-hero { overflow-x: clip; }
 @media (max-width: 860px) { .about-hero .photo img.fern { right: -10px; bottom: 76px; width: 88px; } }
+
+/* Portrait v2: topo peeks out from under the bottom; dried flower */
+.about-hero .photo img.topo { width: 86%; top: auto; bottom: -46px; left: auto; right: -42px; transform: rotate(7deg); }
+.about-hero .photo img.flower { position: absolute; z-index: 4; width: 92px; height: auto; left: -34px; bottom: 34px; transform: rotate(-14deg); filter: drop-shadow(0 1px 1px rgba(36,37,29,.25)); pointer-events: none; }
+@media (max-width: 860px) { .about-hero .photo img.topo { right: -14px; bottom: -34px; } .about-hero .photo img.flower { left: -10px; bottom: 70px; width: 76px; } }
+
+/* Portrait v3: topo sits under the whole polaroid */
+.about-hero .photo > img.flower { position: absolute !important; z-index: 4 !important; }
+.about-hero .photo { isolation: auto; position: relative; z-index: 1; }
+.photo-stack { position: relative; align-self: start; }
+.photo-stack img.topo { position: absolute; z-index: 0; width: 80%; height: auto; right: -40px; bottom: -40px; transform: rotate(8deg);
+  box-shadow: 0 1px 2px rgba(36,37,29,.1), 0 10px 22px rgba(36,37,29,.12);
+  clip-path: polygon(0 3%, 7% 0, 15% 2%, 24% 0, 36% 3%, 48% 0, 60% 2%, 72% 0, 84% 3%, 100% 1%, 98% 14%, 100% 30%, 97% 46%, 100% 60%, 98% 78%, 100% 100%, 0 100%, 2% 84%, 0 66%, 3% 48%, 0 30%, 2% 14%); }
+@media (max-width: 860px) { .photo-stack { max-width: 360px; } .photo-stack img.topo { right: -12px; bottom: -30px; } }
+@media (min-width: 861px) { .about-hero .photo img.flower { width: 118px; left: -46px; bottom: 30px; } }

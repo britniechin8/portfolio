@@ -876,3 +876,6 @@ a.card:hover .cov-ill .ill { transform: translateY(-4px) rotate(-1deg); }
   .nav a.link { padding: 8px 7px !important; letter-spacing: .06em !important; font-size: .82rem !important; }
 }
 @media (max-width: 340px) { .nav a.link { padding: 8px 5px !important; font-size: .76rem !important; } }
+
+/* Case study intro: let the summary run as wide as the headline */
+.cs-hero .summary { max-width: 50em !important; }

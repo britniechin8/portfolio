@@ -1102,3 +1102,12 @@ body { line-height: 1.6; }
   a, button, [role="button"], .card, .photo-wall button, summary, label { cursor: url("../img/cursor-star-hover.svg") 14 14, pointer !important; }
   input, textarea { cursor: text; }
 }
+
+/* Jump link to the photo archive */
+html { scroll-behavior: smooth; }
+#photos { scroll-margin-top: 90px; }
+.jump { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--rust); color: var(--rust); font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
+.jump span { transition: transform .3s var(--ease); }
+.jump:hover { background: var(--rust); color: #fbf8f2; }
+.jump:hover span { transform: translateY(3px); }
+.bio a.jump { text-decoration: none; }

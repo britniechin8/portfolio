@@ -94,7 +94,7 @@ Delete the block starting `/* Custom cursor` in `style.css` to go back to the no
 
 ## The domain (chinbritnie.com)
 
-- **Where the domain is:** Squarespace (Domains → chinbritnie.com). **Renew it every year**, or you'll lose the address. You don't need a Squarespace *website* plan, only the domain.
+- **Where the domain is:** Squarespace (Domains → chinbritnie.com). It **auto-renews** each year, so just keep the payment card on your Squarespace account up to date. You don't need a Squarespace *website* plan, only the domain.
 - **DNS records** (Squarespace → DNS Settings → Custom records). These must stay as they are:
   | Host | Type | Data |
   |---|---|---|

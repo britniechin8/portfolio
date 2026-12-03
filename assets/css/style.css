@@ -879,3 +879,15 @@ a.card:hover .cov-ill .ill { transform: translateY(-4px) rotate(-1deg); }
 
 /* Case study intro: let the summary run as wide as the headline */
 .cs-hero .summary { max-width: 50em !important; }
+
+/* More work: compact list under the featured cases */
+.more-work { margin-top: 72px; }
+.more-work .eyebrow { margin-bottom: 14px; }
+.more-work ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(36,37,29,.14); }
+.more-work li a { display: grid; grid-template-columns: 1fr auto auto; gap: 24px; align-items: baseline; padding: 18px 4px; border-bottom: 1px solid rgba(36,37,29,.14); text-decoration: none; color: var(--ink); transition: padding .3s var(--ease), color .2s; }
+.more-work .mw-t { font-weight: 600; font-size: 1.15rem; letter-spacing: -.01em; }
+.more-work .mw-w { color: var(--ink-3); font-size: .92rem; }
+.more-work .mw-a { color: var(--rust); transition: transform .3s var(--ease); }
+.more-work li a:hover { padding-left: 12px; color: var(--rust); }
+.more-work li a:hover .mw-a { transform: translateX(4px); }
+@media (max-width: 600px) { .more-work li a { grid-template-columns: 1fr auto; gap: 4px 16px; } .more-work .mw-w { grid-column: 1; grid-row: 2; } .more-work .mw-a { grid-row: 1 / span 2; align-self: center; } }

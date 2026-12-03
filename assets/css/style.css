@@ -826,3 +826,28 @@ h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
 
 /* Plain case study cover, no frame */
 .cs-hero .cs-cover { margin-top: 44px; border-radius: 6px; transform: none; }
+
+/* Illustrated question covers */
+.cov-ill { position: relative; overflow: hidden; display: grid !important; place-items: start !important; align-content: space-between; padding: 26px 30px !important; }
+.cov-ill .lab { font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(246,241,231,.72); position: relative; z-index: 2; }
+.cov-ill .qq { font-weight: 700; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.02; letter-spacing: -.04em; color: #f6f1e7; max-width: 8.5em; position: relative; z-index: 2; }
+.cov-ill .qq em { font-style: normal; color: #f1c9c1; }
+.cov-ill .ill { position: absolute; right: 24px; top: 22px; width: 54%; height: auto; z-index: 1; transition: transform .6s var(--ease); }
+a.card:hover .cov-ill .ill { transform: translateY(-4px) rotate(-1deg); }
+.cov-ill .ill * { fill: none; stroke: #f6f1e7; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.cov-ill .ill .acc { fill: #f1c9c1; stroke: #f1c9c1; }
+.cov-ill .ill .bg { fill: var(--tint); }
+.cov-ill .ill .dot { fill: #f6f1e7; }
+.cov-ill .ill .faint { opacity: .35; }
+.cov-ill .ill .tick { stroke: var(--tint); stroke-width: 3; }
+.cov-ill .ill .star { fill: var(--tint); stroke: none; }
+.cov-ill.light .lab { color: rgba(90,26,38,.7); }
+.cov-ill.light .qq { color: #3a1a20; }
+.cov-ill.light .qq em { color: #7a2433; }
+.cov-ill.light .ill * { stroke: #3a1a20; }
+.cov-ill.light .ill .acc { fill: #7a2433; stroke: #7a2433; }
+.cov-ill.light .ill .dot { fill: #3a1a20; }
+.cs-cover.cov-ill { aspect-ratio: 21 / 8; }
+.cs-cover.cov-ill .ill { width: 34%; right: 48px; top: 50%; transform: translateY(-50%); }
+.cs-cover.cov-ill .qq { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 10em; }
+@media (max-width: 600px) { .cov-ill .ill { width: 58%; right: 16px; top: 16px; } .cov-ill .qq { font-size: 1.7rem; } }

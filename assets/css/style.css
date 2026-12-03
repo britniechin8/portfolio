@@ -923,3 +923,9 @@ a.card:hover .cov-ill .ill { transform: translateY(-4px) rotate(-1deg); }
 @media (max-width: 860px) { .reflect { grid-template-columns: 1fr; } }
 /* Four impact points: 2 x 2 instead of an orphan */
 @media (min-width: 761px) { .impact:has(> div:nth-child(4)) { grid-template-columns: repeat(2, 1fr); column-gap: 48px; } }
+
+/* Partner quote */
+.partner-quote { margin: 0; padding: 36px 40px; background: var(--forest-deep); color: #f6f1e7; border-radius: 6px; }
+.partner-quote blockquote { margin: 0; font-size: clamp(1.25rem, 2.3vw, 1.7rem); font-weight: 500; line-height: 1.35; letter-spacing: -.02em; max-width: 34em; }
+.partner-quote figcaption { margin-top: 18px; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: #e7b8b0; font-weight: 600; }
+@media (max-width: 600px) { .partner-quote { padding: 26px 24px; } }

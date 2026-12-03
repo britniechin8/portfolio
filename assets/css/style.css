@@ -1098,8 +1098,8 @@ body { line-height: 1.6; }
 
 /* Custom cursor: a small star (burgundy with a cream edge shows on light and dark) */
 @media (hover: hover) and (pointer: fine) {
-  html, body { cursor: url("../img/cursor-star.svg") 14 14, auto; }
-  a, button, [role="button"], .card, .photo-wall button, summary, label { cursor: url("../img/cursor-star-hover.svg") 14 14, pointer !important; }
+  html, body { cursor: url("../img/cursor-star.svg") 16 16, auto; }
+  a, button, [role="button"], .card, .photo-wall button, summary, label { cursor: url("../img/cursor-star-hover.svg") 16 16, pointer !important; }
   input, textarea { cursor: text; }
 }
 

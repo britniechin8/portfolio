@@ -1003,3 +1003,26 @@ body { line-height: 1.6; }
 .c2-links a { color: var(--ink); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color .2s, border-color .2s; }
 .c2-links a:hover { color: var(--rust); border-color: var(--rust); }
 .c2-loc { color: var(--ink-3); }
+
+/* ===== Contact: photo split ===== */
+.contact3 { padding: 30px 0 90px; }
+.c3 { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); background: var(--forest-deep); border-radius: 16px; overflow: hidden; }
+.c3-photo { margin: 0; min-height: 340px; }
+.c3-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
+.c3-body { padding: clamp(28px, 4.5vw, 56px); align-self: center; color: #f5f0e7; }
+.c3-body .eyebrow { color: #ead8cf !important; margin: 0 0 14px; }
+.c3-body .eyebrow .n { color: #f1c9c1 !important; }
+.c3-body h2 { color: #f5f0e7; font-size: clamp(2.4rem, 5vw, 4rem); letter-spacing: -.04em; line-height: 1; margin: 0; }
+.c3-lede { color: #e6dccd; font-size: 1.1rem; margin: 14px 0 26px; max-width: 30em; }
+.c3-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.c3-btn { display: inline-flex; gap: 8px; align-items: center; padding: 11px 20px; border-radius: 999px; border: 1px solid rgba(245,240,231,.55); color: #f5f0e7; text-decoration: none; font-weight: 500; transition: background .2s, color .2s, transform .2s var(--ease); }
+.c3-btn:hover { background: rgba(245,240,231,.12); transform: translateY(-2px); }
+.c3-btn.primary { background: #f1c9c1; border-color: #f1c9c1; color: #3a1a20; font-weight: 600; }
+.c3-btn.primary:hover { background: #f7dcd6; }
+.c3-btn:focus-visible { outline: 3px solid #f1c9c1; outline-offset: 3px; }
+.c3-mail { margin: 18px 0 0; font-size: .92rem; color: #cfc6b4; }
+@media (max-width: 760px) { .c3 { grid-template-columns: 1fr; } .c3-photo { min-height: 0; aspect-ratio: 4 / 3; } }
+.c3-photo { position: relative; min-height: 380px; }
+.c3-photo img { position: absolute; inset: 0; object-position: 50% 45%; }
+@media (max-width: 760px) { .c3-photo { min-height: 0; aspect-ratio: 4 / 3; } .c3-photo img { object-position: 50% 62%; } }
+@media (min-width: 761px) { .c3-photo img { object-position: 50% 72%; } }
